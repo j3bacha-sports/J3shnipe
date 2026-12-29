@@ -1,0 +1,5 @@
+# Yours alone: saves, shader cache, logs and the path of your game
+/data/
+/settings.json
+/settings.new
+__pycache__/
