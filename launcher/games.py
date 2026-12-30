@@ -40,12 +40,33 @@ NHL27 = [
         ("crowd", "Crowd", "Fans in the stands, with the simplest models. Off is faster"),
         ("ice_reflections", "Ice reflections", "Players mirrored in the ice. Off is faster"),
         ("full_shadows", "Full shadows", "Off: shadows reach less far, faster"),
+        ("strand_hair", "Strand hair", "Finer hair, drawn strand by strand. Costs speed: play can drop below 120"),
     ]),
     TOOLS,
 ]
 MLB26 = [
     ("Display", [*DISPLAY, ("frame_rate", "Frame rate", "60 is the console's speed. 120 changes the game's frame time"),
-                 ("draw_1440", "Game draws at 1440p", "Instead of 4K: sharper on a 1440p screen and much less work for the card")]),
+                 ("draw_1440", "Game draws at 1440p", "Instead of 4K: sharper on a 1440p screen and much less work for the card"),
+         ('hdr_white', 'HDR brightness', 'Only with HDR: higher is brighter. 200 is the start value', ('hdr', True))]),
+    ("Maximum graphics", [
+        ('max_graphics', 'Maximum graphics', "Everything as fine as it goes: 4K shrunk to your screen, 4K skin and shadows, finest players, full hair and clothes. The game runs at the console's 60 fps. It takes the place of the single graphics switches"),
+        ('max_size', 'Maximum graphics: picture size', '4K is the finest and the heaviest. 3200x1800 is close to it and faster. 1440p fits your screen exactly and leaves the most room for frame generation', ('max_graphics', True)),
+        ('fsr4_screen', 'Faster FSR 4 in 4K', 'The game still draws in 4K, but FSR 4 and reflections work at 1440p. Saves card time. Turn it off if moving things shimmer or look softer', ('fsr4', True)),
+        ('wide_shading', 'Wider soft shading in 4K', 'Soft shadows on close players reach as far in 4K as at 1440p. New and not seen in a match yet. Only with Better soft shading', ('better_shading', True)),
+    ]),
+    ("Frame generation", [
+        ('frame_gen', 'FSR frame generation', "60 real frames shown as 120. Looks smoother, answers a little later. Needs AMD FSR 4; the game runs at the console's 60 fps and with VSync", ('fsr4', True)),
+        ('smooth_scenes', 'Smooth heavy cutscenes', 'With FSR frame generation: it stays on in scenes under 40 real frames, down to about 25. Moving hair and faces may smear a little there', ('frame_gen', True)),
+        ('short_queue', 'Shorter wait for the screen', 'With FSR frame generation: fewer pictures wait for the screen. Quicker still, but motion may be less even. A trial', ('frame_gen', True)),
+    ]),
+    ("Neural rendering", [
+        ('neural', 'Neural rendering', 'A neural network goes over the finished picture: light on faces, skin and cloth. Its files do not come with J3Sports: without games/mlb26/neural this does nothing', ('hdr', True)),
+        ('neural_size', 'Neural rendering: detail', 'How finely the network works. 1080 gives cleaner skin and edges but costs about 4 ms more card time per picture, so the game may fall under 60 real frames', ('hdr', True)),
+        ('neural_sharp', 'Sharpen after neural rendering', 'FSR 4 sharpness is applied after the network instead of before it, so the network does not make sharpening noise stronger. The score and text are left alone', ('hdr', True)),
+        ('neural_outlines', 'Cleaner moving outlines', "Neural rendering keeps the motion of a player and the background apart at the player's outline", ('hdr', True)),
+        ('neural_skin', 'Smoother skin', 'Neural rendering puts less detail of its own on skin, so faces get fewer patches. Clothes and the field keep all of it', ('hdr', True)),
+        ('neural_queue', 'Neural rendering beside the drawing', 'The network works while the next picture is already being drawn. The same picture, more frames. A trial: turn it off if the controls feel slower or the picture less even', ('hdr', True)),
+    ]),
     ("Sharpness", [
         ("fsr4", "AMD FSR 4", "Smooths edges over several pictures. Turn it off if moving players look smeared"),
         ("sharpness", "FSR 4 sharpness", "100 draws bright rims around edges", ("fsr4", True)),
@@ -53,8 +74,11 @@ MLB26 = [
     ]),
     ("Light and shadow", [
         ("ray_shadows", "Ray traced player shadows", "Costs the most speed of all: turn this off first for more fps", ("sharp_players", True)),
+        ('clean_shadows', 'Cleaner shadow edges on players', 'The shadow of cap and head on a player gets a clear edge instead of a wide blur. Off: the wide, soft edge. Only with Ray traced shadows', ('ray_shadows', True)),
+        ('ray_memory', 'Calmer ray shadows', 'The ray traced shadows on players remember the last pictures, for less grain. Turn it off if shadows drag behind moving players. Only with Ray traced shadows', ('ray_shadows', True)),
         ("bounce_light", "Bounced light on players", "Light from the ground and clothes near the camera", ("fsr4", True)),
         ("soft_shadows", "Lighter shadows on players", "Softer and less dark. Off: the game's own hard shadow", ("sharp_players", True)),
+        ('skin_ground', 'Less ground colour on skin', "Faces, necks and eyes in the shade take on much less of the green of the grass and the orange of the clay. Sunlit skin, jerseys and brightness stay the same. Off: the game's own colour"),
         ("better_shading", "Better soft shading", "In folds and where things touch. Turn it off if grass or crowd look grainy"),
         ("full_shading", "Full-size skin and soft shading", "At 1440p instead of 1080p", ("draw_1440", True)),
         ("sharp_reflections", "Sharper reflections", "Helmets, glasses and bats. Turn it off if they glitter from far away"),
@@ -62,6 +86,7 @@ MLB26 = [
     ("Players and field", [
         ("sharp_players", "Sharper players", "More jersey cloth and sharper textures at an angle"),
         ("finer_players", "Finer players from far away", "Finer models at a distance. Close-ups stay the same"),
+        ("player_budget", "More players in full detail", "More players at once with their finest model and skin"),
         ("sweat", "Players sweat", "In close-ups from 50 °F, fully from 85 °F"),
         ("thick_grass", "Thicker grass", "More blades of grass. Costs the card some time"),
         ("game_tables", "Faces and hair tables", "Skin colours and hair roots also reach the game itself"),
@@ -76,6 +101,10 @@ MLB26 = [
         ("fast_clothes", "Fast clothes", "Shirts and trousers with a faster program, same result"),
         ("lighter", "Lighter small players", "Simpler hair shadow and clothes for players far away"),
         ("build_ahead", "Prepare effects ahead", "Fewer short stops when something new appears"),
+        ('card_flush', 'Lighter shaders', 'The card rounds tiny numbers to zero itself instead of being told to in every shader. Made to look the same'),
+        ('scene_skip', 'Smoother scene changes', 'After a scene change, shadow and depth pictures that are about to be wiped are no longer sent to the card first. The picture stays the same'),
+        ('input_hold', 'Quicker controls', 'When the card has room to spare, the game reads the controller a little later, so finished pictures do not wait with old button presses in them. The picture stays the same'),
+        ('input_card', 'Quicker controls in heavy scenes', 'When the card is behind, the game reads the controller just before the card is free, so pictures do not wait in line with old button presses in them. The picture stays the same'),
     ]),
     ("Start", [("quick_start", "Quick start", "Straight into a match, without videos and menus")]),
     TOOLS,
@@ -83,6 +112,10 @@ MLB26 = [
 
 UFC6 = [
     ("Display", [*DISPLAY, ("frame_rate", "Frame rate", "60 is the console's speed. 120 is not tried yet")]),
+    ("Picture", [("fixed_size", "Steady 1440p picture", "The game keeps one picture size. Its own changing size caused picture errors and used up graphics memory for others"),
+                 ("ray_lighting", "Ray traced lighting", "The game's own lighting. Very heavy: others got about 26 fps in the menu with it"),
+                 ("all_hair", "Detailed hair for everybody", "Off: only the two fighters have it, the referee and the corner get simpler hair"),
+                 ("short_intro", "Short start", "Cuts the EA movie and the wait on the legal screen")]),
     TOOLS,
 ]
 

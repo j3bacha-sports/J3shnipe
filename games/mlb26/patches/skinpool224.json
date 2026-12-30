@@ -1,0 +1,23 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Per-frame memory 224 MiB instead of 100",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x756a93",
+     "off": "bf00004006",
+     "on": "bf0000000e"
+    },
+    {
+     "offset": "0x756aa8",
+     "off": "488d9000004006",
+     "on": "488d900000000e"
+    }
+   ]
+  }
+ ]
+}

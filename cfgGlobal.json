@@ -145,7 +145,10 @@
       "KYTY_READ_STUBS": "1",
       "KYTY_MIN_ANISO": "16",
       "KYTY_LATE_LABELS": "1",
-      "KYTY_RESOLVE_BALANCE": "1"
+      "KYTY_RESOLVE_BALANCE": "1",
+      "KYTY_SHADER_MESSAGE": "1",
+      "KYTY_PIPELINE_AHEAD": "2",
+      "KYTY_SEAMLESS_CUBES": "1"
     }
   }
 }

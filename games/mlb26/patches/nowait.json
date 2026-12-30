@@ -1,0 +1,86 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "The game says which memory is dead (fastballx, GPL-2.0)",
+   "enabled": true,
+   "madvise": true,
+   "memory": [
+    {
+     "offset": "0x72c86c",
+     "off": "41ff542408",
+     "on": "e85f3cd001"
+    },
+    {
+     "offset": "0x24304d0",
+     "off": "4885ff0f94c04d85c0410f94c24108c2b80e0002807520554889e5e89019240085c0",
+     "on": "554889e5565641ff5424085f488945f84889c6ba0500000052e8921924005a585dc3"
+    },
+    {
+     "offset": "0x782732",
+     "off": "e899270000",
+     "on": "e8c9dcca01"
+    },
+    {
+     "offset": "0x2430400",
+     "off": "4885ff0f94c04d85c0410f94c24108c2b80e0002807520554889e5e8201a240085c07912e847e923008b088d8100",
+     "on": "488b45084c8d05f555daff4c29c0483dc001000073134881c7ff0f00004881e700f0ffffbe00100000e9a24a35fe"
+    },
+    {
+     "offset": "0x757748",
+     "off": "31c948874310",
+     "on": "e8f38ccd0190"
+    },
+    {
+     "offset": "0x2430440",
+     "off": "554889e5e8071a240085c078025dc3e81ce923008b088d810000028085c90f44c15d",
+     "on": "488b3b488b73104829fe740cba0500000052e8291a24005a488b034887431031c9c3"
+    }
+   ]
+  },
+  {
+   "name": "Clothes read the last finished body grid without waiting (fastballx, GPL-2.0)",
+   "enabled": true,
+   "madvise": true,
+   "memory": [
+    {
+     "offset": "0x16cfca7",
+     "off": "e824520bff",
+     "on": "e8a410d600"
+    },
+    {
+     "offset": "0x2430d50",
+     "off": "554889e5534883ec18488b1da073bd004189c84889d14889f24889fe41b9f303000031ff488b03488945f0488d45e848890424e83810240085c075038b45e8488b0b483b4df075074883c4185b5dc3e86cd923000f0b",
+     "on": "4881c70f1000004881e700f0ffffbe0010000057e8674135fe5e4885c0740f504889c7ba06000000e80311240058c3cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+     "offset": "0x1857a90",
+     "off": "e8fb20f2fe",
+     "on": "e83b89bd00"
+    },
+    {
+     "offset": "0x24303d0",
+     "off": "4885ff740f554889e5e8521a240085c078085dc3b80e000280c3e881e923008b088d810000028085c90f44c15dc3",
+     "on": "50e8ba9734fe58488d05c9d629ff483945087515488b73c8480373d0ba010000004c89e7e977ffffffc3cccccccc"
+    },
+    {
+     "offset": "0x2430370",
+     "off": "554889e5e8971a240085c078025dc3e8ece923008b088d810000028085c90f44c15dc3",
+     "on": "8b4b08c1e1080b4b04c1e1080b0be90d9834fecccccccccccccccccccccccccccccccc"
+    },
+    {
+     "offset": "0x16cd9e7",
+     "off": "418b873c0c0000",
+     "on": "e854600bff9090"
+    },
+    {
+     "offset": "0x783a40",
+     "off": "554889e54156534883ec104c8b35ae4688024889fb498b06488945e8e85fbbee014885db74164c8d45e0b9000001004889c64889da31ffe854c0ee0148891d150ff302498b06483b45e875094883c4105b415e5dc3e876acee010f0b",
+     "on": "498d97080c00008b423483f8017521488b0a4885c9741948034a088b7224c1e6080b7220c1e6080b721c39317402ffc0c3cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+   ]
+  }
+ ]
+}

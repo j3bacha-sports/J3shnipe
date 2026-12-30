@@ -6,3 +6,6 @@
 /games/*/data/
 /games/*/settings.json
 __pycache__/
+/games/*/settings.new
+# The neural network's files are not ours to pass on
+/games/*/neural/

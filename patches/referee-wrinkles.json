@@ -1,0 +1,18 @@
+{
+ "id": "PPSA34063",
+ "version": "01.003.001",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Jersey wrinkles (Rigamate) on referees in play, as on the skaters",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x7ae5a3c",
+     "off": "66c743370000",
+     "on": "66c743370001"
+    }
+   ]
+  }
+ ]
+}

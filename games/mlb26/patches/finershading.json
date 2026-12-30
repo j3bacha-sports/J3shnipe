@@ -1,0 +1,18 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Soft shading smeared over 2 pixels a step instead of 6 (for KYTY_MLB_AO=1; the value is read by this effect only)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x2cf5840",
+     "off": "0000c04000009642",
+     "on": "0000004000009642"
+    }
+   ]
+  }
+ ]
+}

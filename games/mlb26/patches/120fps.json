@@ -1,0 +1,59 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Frame time 1/120 instead of 1/60 (trial)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x756767",
+     "off": "c5fa5905dda358028b0ddb12f30285c97f0fb901000000c7",
+     "on": "c5fa59055dc058028b0ddb12f30285c97f0fb901000000c7"
+    },
+    {
+     "offset": "0x7568bc",
+     "off": "c5fa102588a25802",
+     "on": "c5fa102508bf5802"
+    }
+   ]
+  },
+  {
+   "name": "Menus: a held direction repeats at the speed of 60 (fastballx, GPL-2.0)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x18a0c20",
+     "off": "8b8fa401000085c974498b97b80100008b470c4189d041f7d04421471421c274338b8fa801000085c9744cc4e248f2d08957148bb7b40100003bb7b001000075068987bc01000085c97408ffc9898fa8010000c3898fa80100008b87ac0100008987b00100008987b4010000c787bc01000000000000c38bb7b401000085f67412ffce89b7b40100003bb7b001000075b6ebae8bb7b001000089b7b40100002397bc0100008957143bb7b00100007491eb95",
+     "on": "8bbba8010000909090909090909090c5fa100da9e39101c5f2590d69044401c5f2588bb0010000c5fa1015cdf44301c5f82eca7217c5f25ccac5f25dcac5fa118bb001000085ffe965f6ffffc5fa118bb001000085ff0f84bef6ffff897314e9b6f6ffffcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+     "offset": "0x18a02c9",
+     "off": "8bbba801000085ff",
+     "on": "e952090000cccccc"
+    },
+    {
+     "offset": "0x18a02dc",
+     "off": "3bb3b0010000",
+     "on": "3bb3ac010000"
+    },
+    {
+     "offset": "0x18a0320",
+     "off": "3bb3b0010000",
+     "on": "3bb3ac010000"
+    },
+    {
+     "offset": "0x18a0444",
+     "off": "8bb3b0010000",
+     "on": "8bb3ac010000"
+    },
+    {
+     "offset": "0x18a045b",
+     "off": "3bb3b0010000",
+     "on": "3bb3ac010000"
+    }
+   ]
+  }
+ ]
+}

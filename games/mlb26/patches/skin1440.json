@@ -1,0 +1,18 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Skin: light spreads 4 pixels instead of 3, the same width on the screen as the game's own 1920x1080 target",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x17ea7f6",
+     "off": "c783c005000000004040",
+     "on": "c783c005000000008040"
+    }
+   ]
+  }
+ ]
+}

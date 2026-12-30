@@ -1,0 +1,18 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "No start-up videos (the two intro movies before the menu)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x39df",
+     "off": "4408f380fb017505e844f866014584f60f849e000000",
+     "on": "4408f380fb017505e844f866014584f6e99f00000090"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Player detail budget 16 at match start",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x1e4b6c2",
+     "off": "c705c079390100002041",
+     "on": "c705c079390100008041"
+    }
+   ]
+  },
+  {
+   "name": "Player detail budget 16 and 12 instead of 10 and 8 during the match",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x2d09bf0",
+     "off": "0000204100000041",
+     "on": "0000804100004041"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "No lighting freeze before a pitch (fastballx, GPL-2.0)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x14f2d15",
+     "off": "e816932f00",
+     "on": "e857f7ffff"
+    },
+    {
+     "offset": "0x14f2471",
+     "off": "cccccccccccccccccccccccccccc",
+     "on": "c6878d0a00000131f6e9b19b2f00"
+    },
+    {
+     "offset": "0x14f2d1a",
+     "off": "e811c22e00",
+     "on": "e862f7ffff"
+    },
+    {
+     "offset": "0x14f2481",
+     "off": "cccccccccccccccccccccccccccccc",
+     "on": "488b0568324a0280a09d0b0000fdc3"
+    },
+    {
+     "offset": "0x17ed2b7",
+     "off": "488d0dee6812022b83980b00008983980b000083e001ff05dd379e018901c7839c0b000000000000",
+     "on": "2b83980b00008983980b000083e001ff05e4379e018905da681202ff05c0a2b80183a39c0b000000"
+    },
+    {
+     "offset": "0x17ed2e6",
+     "off": "748f",
+     "on": "741d"
+    },
+    {
+     "offset": "0x17ed2f2",
+     "off": "7483",
+     "on": "7411"
+    },
+    {
+     "offset": "0x17ed305",
+     "off": "e96dffffff",
+     "on": "e9a6000000"
+    },
+    {
+     "offset": "0x17ed3a0",
+     "off": "c7839c0b000001ef0000",
+     "on": "e89b31c4000f1f440000"
+    },
+    {
+     "offset": "0x2430540",
+     "off": "554889e5e85719240085c078025dc3e81ce823008b088d810000028085c90f44c1",
+     "on": "410fb6c6c4e37bf0c0178d8001ed000089839c0b000090909090909090909090c3"
+    },
+    {
+     "offset": "0x17ed428",
+     "off": "808b9d0b000003",
+     "on": "808b9d0b000001"
+    },
+    {
+     "offset": "0x2430f60",
+     "off": "31c04885ff0f84c2000000554889e54157415653504889d34989f64989ffe85dffffff833db67d7c0100740c488d3d357e7c01e8e83c0200488b05b17b7c014885c0752048833dac7b7c0100751648833daa7b7c0100750c4c89f84c893d8e7b7c01eb27",
+     "on": "c5fa5c6dd8eb31c5fa5c6ddceb2ac5f25cac8b50101000eb1fc5f25cac8350101000eb14c5fa5cac8b50101000eb09c5fa5cac8350101000c5c857f6c5ca5cfdc5d25fef83bb88020000007408c5fa10350b000000c5d25feec5f82eeec36690cdcc4c3d"
+    },
+    {
+     "offset": "0x17ed26e",
+     "off": "c5f82e45d8",
+     "on": "e8ed3cc400"
+    },
+    {
+     "offset": "0x17ed28d",
+     "off": "c5f82e45dc",
+     "on": "e8d53cc400"
+    },
+    {
+     "offset": "0x17ed4a7",
+     "off": "c5f82e8c8b50101000",
+     "on": "e8c23ac4000f1f4000"
+    },
+    {
+     "offset": "0x17ed4bb",
+     "off": "c5f82e8c8350101000",
+     "on": "e8b93ac4000f1f4000"
+    },
+    {
+     "offset": "0x17ed58e",
+     "off": "c5f82e848b50101000",
+     "on": "e8f139c4000f1f4000"
+    },
+    {
+     "offset": "0x17ed5a2",
+     "off": "c5f82e848350101000",
+     "on": "e8e839c4000f1f4000"
+    },
+    {
+     "offset": "0x17f572d",
+     "off": "c5f82e848b50101000",
+     "on": "e852b8c3000f1f4000"
+    },
+    {
+     "offset": "0x17f5741",
+     "off": "c5f82e848350101000",
+     "on": "e849b8c3000f1f4000"
+    },
+    {
+     "offset": "0x17f5b32",
+     "off": "c5f82e848b50101000",
+     "on": "e84db4c3000f1f4000"
+    },
+    {
+     "offset": "0x17f5b46",
+     "off": "c5f82e848350101000",
+     "on": "e844b4c3000f1f4000"
+    }
+   ]
+  },
+  {
+   "name": "Field colours are measured only until known (fastballx, GPL-2.0)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x17a6f77",
+     "off": "c7434400000000c6433001",
+     "on": "c743300100000083634400"
+    },
+    {
+     "offset": "0x22a22d7",
+     "off": "0fb6862e020000",
+     "on": "e9c4e118009090"
+    },
+    {
+     "offset": "0x24304a0",
+     "off": "4885ff740f554889e5e8c219240085c078085dc3b80e000280c3e8b1e823008b088d810000028085c90f44c15dc3",
+     "on": "41807c243102720c4181c700000100e9fc1de7ff0fb6862e020000e91e1ee7ffcccccccccccccccccccccccccccc"
+    },
+    {
+     "offset": "0x22a234a",
+     "off": "bf02000000e88c764cfee8377d4cfe",
+     "on": "e8c1e11800662e0f1f840000000000"
+    },
+    {
+     "offset": "0x2430510",
+     "off": "554889e5e87719240085c078025dc3e84ce823008b088d810000028085c90f44c15dc3",
+     "on": "664585ff741150bf02000000e8bf9433fe58e9699b33fec3cccccccccccccccccccccc"
+    },
+    {
+     "offset": "0x22a23d0",
+     "off": "e8cb5250ff",
+     "on": "e81be91800"
+    },
+    {
+     "offset": "0x2430cf0",
+     "off": "554889e5534883ec18488b1d0074bd004189c889d14889f24889fe41b9fb03000031ff488b03488945f0488d45e848890424e88910240085c075038b45e8488b0b483b4df075074883c4185b5dc3e8cdd923000f0b",
+     "on": "534883ec104889fbc5f8104720c5f8290424e8996937ffc5f8104320c5f9760424c5f850c083f80f751148837b0800740a807b310280533100eb04c64331004883c4105bc3cccccccccccccccccccccccccccccccc"
+    }
+   ]
+  }
+ ]
+}

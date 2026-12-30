@@ -1,0 +1,28 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Small players: no own hair shadow, no clothes push (fastballx, GPL-2.0)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x31e2914",
+     "off": "00006041",
+     "on": "b81ef540"
+    },
+    {
+     "offset": "0x24311c0",
+     "off": "4885ff488d05cb598200b901000000488d15aa797c01480f45c70fb6304088359c797c016666662e0f1f8400",
+     "on": "c5fa10851cfeffffc5f82e0518000000730e803d1b0bdb00007405e9a73e9dffe9b93e9dffcccccc713d6a40"
+    },
+    {
+     "offset": "0x1e0507e",
+     "off": "803d6fcc3d01007417",
+     "on": "e93dc162000f1f4000"
+    }
+   ]
+  }
+ ]
+}

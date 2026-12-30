@@ -1,0 +1,23 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "No network error box before the menu (the game dismisses it by itself)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0xc793de",
+     "off": "e86d38040189c3488d052c4ef101",
+     "on": "4889dfe8caf7ffffb30190909090"
+    },
+    {
+     "offset": "0xc793ff",
+     "off": "84db480f45f0",
+     "on": "660f1f440000"
+    }
+   ]
+  }
+ ]
+}

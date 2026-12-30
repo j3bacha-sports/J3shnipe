@@ -1,0 +1,33 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Players sweat from 50 F, fully from 85 F (game: 70 and 105 F; its standard 70 F gives none)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x1e27e42",
+     "off": "c5fa100d0694eb00",
+     "on": "c5fa100d5a8eeb00"
+    },
+    {
+     "offset": "0x1e27e4a",
+     "off": "c5fa10151e98eb00",
+     "on": "c5fa1015dea1eb00"
+    },
+    {
+     "offset": "0x1e2823d",
+     "off": "c5fa100d0b90eb00",
+     "on": "c5fa100d5f8aeb00"
+    },
+    {
+     "offset": "0x1e28245",
+     "off": "c5fa10152394eb00",
+     "on": "c5fa1015e39deb00"
+    }
+   ]
+  }
+ ]
+}

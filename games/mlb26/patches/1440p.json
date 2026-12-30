@@ -1,0 +1,29 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Game draws the scene at 2560x1440 (all nine render-size rows)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x2d34270",
+     "off": "8007000038040000c0080000ec040000000a0000a0050000400b000054060000800c000008070000200d000062070000c00d0000bc070000600e000016080000000f000070080000",
+     "on": "000a0000a0050000000a0000a0050000000a0000a0050000000a0000a0050000000a0000a0050000000a0000a0050000000a0000a0050000000a0000a0050000000a0000a0050000"
+    }
+   ]
+  },
+  {
+   "name": "Crowd: detail for a 1440p picture (fastballx, GPL-2.0)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x214a2de",
+     "off": "c5fa108340030000c5fa5e058e7cb900c5fa100d6a79b900c5f25dc0",
+     "on": "c5fa100d7a79b900c5f2598340030000c5fa5e050265b900c5f25dc0"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Small players keep the full player shaders (levels from 1000 instead of 11 and 14)",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x31e2668",
+     "off": "0000304100006041",
+     "on": "00007a4400007a44"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "PPSA30630",
+ "version": "01.018.000",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Soft shading (ambient occlusion) at 2560x1440 instead of 1920x1080",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x17a4b98",
+     "off": "ba80070000b938040000",
+     "on": "ba000a0000b9a0050000"
+    },
+    {
+     "offset": "0x17a4c59",
+     "off": "ba80070000b938040000",
+     "on": "ba000a0000b9a0050000"
+    },
+    {
+     "offset": "0x17a4d1a",
+     "off": "ba80070000b938040000",
+     "on": "ba000a0000b9a0050000"
+    },
+    {
+     "offset": "0x17a4de9",
+     "off": "ba80070000b938040000",
+     "on": "ba000a0000b9a0050000"
+    },
+    {
+     "offset": "0x17a51f1",
+     "off": "48b80000f04400008744",
+     "on": "48b8000020450000b444"
+    },
+    {
+     "offset": "0x17a534c",
+     "off": "c5fb101d4c895401",
+     "on": "c5fb101dec115501"
+    },
+    {
+     "offset": "0x17a54be",
+     "off": "c5fb100dda875401",
+     "on": "c5fb100d7a105501"
+    },
+    {
+     "offset": "0x2cf6540",
+     "off": "0000f044000087440000f04400008744",
+     "on": "000020450000b444000020450000b444"
+    }
+   ]
+  },
+  {
+   "name": "Light on the players' skin at 2560x1440 instead of 1920x1080",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x17e93b1",
+     "off": "ba80070000b938040000",
+     "on": "ba000a0000b9a0050000"
+    },
+    {
+     "offset": "0x17e9f1f",
+     "off": "bb8007000041be38040000",
+     "on": "bb000a000041bea0050000"
+    }
+   ]
+  }
+ ]
+}

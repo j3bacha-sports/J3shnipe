@@ -12,8 +12,12 @@ Faceoff made NHL 27 playable on a PC and gave this build its starting point, the
 emulator changes for the game and the first launcher. Thank you for doing the hard part first.
 
 FXANDREI
-The real-speed patch for UFC 6 (games/ufc6/patches) comes from fxandrei's KytyPS5-ufc6,
+The changes to UFC 6 (games/ufc6/patches) come from fxandrei's KytyPS5-ufc6,
 shared under the GPL. Thank you.
+
+SMAA AND UNIVERSALSCALERS
+The MLB build smooths edges with SMAA (Jorge Jimenez and others) and can talk to
+UniversalScalers-Vulkan (FireBurn). Both are shared under the MIT license. Thank you.
 
 And thank you to everyone who wrote code, tested, reported problems or shared what they
 found along the way.
