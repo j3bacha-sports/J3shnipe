@@ -407,7 +407,8 @@ class Window(Gtk.ApplicationWindow):
 
     def fill_tiles(self):
         for game in self.games:
-            art = small(game.art("icon0.png"), 104, 104, games.TILE_BADGES.get(game.key))
+            cover = game.art("icon0.png")  # our logo until the game folder is chosen
+            art = small(cover, 104, 104, games.TILE_BADGES.get(game.key)) if cover else small(HOME / "assets/j3sports.png", 104, 104)
             self.tiles[game.key].set_child(box(art, label(game.short, xalign=0.5)))
 
     @staticmethod
@@ -436,7 +437,7 @@ class Window(Gtk.ApplicationWindow):
     def running_game(self):
         for number, program in emulators().items():
             for game in self.games:
-                if program.is_relative_to(game.folder):
+                if program.parent == game.folder:  # exactly: UFC 6 lies inside the folder of NHL 27
                     return game, number
             return None, number
         return None, None
@@ -480,7 +481,7 @@ class Window(Gtk.ApplicationWindow):
         if self.running is game:
             # The first press asks the emulator to close, the next one ends it.
             for number, program in active.items():  # start.py ends by itself after the emulator
-                if program.is_relative_to(game.folder):
+                if program.parent == game.folder:
                     os.kill(number, signal.SIGKILL if self.stopping else signal.SIGTERM)
             self.stopping = True
             return self.say("Closing…")

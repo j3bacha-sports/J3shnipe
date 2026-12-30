@@ -10,8 +10,8 @@ HOME = Path(__file__).resolve().parent.parent
 
 # Covers with a round white maker's badge that ours takes the place of, in the launcher only:
 # middle x, middle y and radius of ours as shares of the picture's width. A thin white rim stays around it.
-BADGES = {"nhl27": (976 / 3840, 960 / 3840, 183 / 3840)}
-TILE_BADGES = {"nhl27": (89.7 / 512, 81.8 / 512, 40 / 512)}
+BADGES = {"nhl27": (976 / 3840, 960 / 3840, 183 / 3840), "ufc6": (165 / 1600, 449.5 / 1600, 87 / 1600)}
+TILE_BADGES = {"nhl27": (89.7 / 512, 81.8 / 512, 40 / 512), "ufc6": (329.5 / 1600, 261 / 1600, 166 / 1600)}
 
 DISPLAY = [
     ("resolution", "Resolution", "The size of the picture on the screen"),
@@ -81,6 +81,11 @@ MLB26 = [
     TOOLS,
 ]
 
+UFC6 = [
+    ("Display", [*DISPLAY, ("frame_rate", "Frame rate", "60 is the console's speed. 120 is not tried yet")]),
+    TOOLS,
+]
+
 
 def nhl_summary(s):
     size = "" if s["render"] == s["resolution"] else f" from {s['render']}"
@@ -129,7 +134,10 @@ class Game:
         return self.launch.game_info(self.settings["game"])
 
     def art(self, *names):
-        """The first of these pictures in the player's own game folder, or None."""
+        """The first of these pictures in the build's own data/art, else in the player's own game folder, or None."""
+        ours = next((self.folder / "data/art" / n for n in names if (self.folder / "data/art" / n).is_file()), None)
+        if ours:
+            return ours
         if not self.settings["game"]:
             return None
         try:
@@ -152,6 +160,7 @@ def all_games():
         # reset=False: that build's own "recommended" is still its careful first set, not the one that is played.
         ("mlb26", dict(short="MLB 26", data="data/kytyps5", emulator="kyty_emulator", pages=MLB26, summary=mlb_summary,
                        hidden=("skip_network",), reset=False), HOME / "games/mlb26"),
+        ("ufc6", dict(short="UFC 6", data="data/j3shnipe", emulator="j3shnipe_emu", pages=UFC6, summary=lambda s: []), HOME / "games/ufc6"),
     ]
     games, problems = [], []
     for key, look, folder in known:
