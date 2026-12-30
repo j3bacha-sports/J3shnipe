@@ -11,6 +11,10 @@ FACEOFF
 Faceoff made NHL 27 playable on a PC and gave this build its starting point, the
 emulator changes for the game and the first launcher. Thank you for doing the hard part first.
 
+FXANDREI
+The real-speed patch for UFC 6 (games/ufc6/patches) comes from fxandrei's KytyPS5-ufc6,
+shared under the GPL. Thank you.
+
 And thank you to everyone who wrote code, tested, reported problems or shared what they
 found along the way.
 
