@@ -1,12 +1,14 @@
+<img src="assets/j3sports.png" width="160" alt="J3 Sports">
+
 # J3Sports
 
-The launcher for **J3shnipe**, a build that plays your own copy of NHL 27 (PPSA34063, version 01.003.001) on Linux with an AMD Radeon card.
+One launcher for sports games on Linux with an AMD Radeon card. It comes with **J3shnipe**, a build that plays your own copy of NHL 27 (PPSA34063, version 01.003.001).
 
 ## Start
 
 1. Open `J3Sports.sh`.
-2. Choose your game folder with BROWSE: the one that holds `eboot.bin`.
-3. Press PLAY. The first start and the first match stutter while shaders are built.
+2. Press **Choose folder** and pick your game folder: the one that holds `eboot.bin`.
+3. Press **Play**. The first start and the first match stutter while shaders are built.
 
 ## Needs
 
@@ -26,6 +28,6 @@ If `J3Sports.sh` does not open after a download as a ZIP file: `chmod +x J3Sport
 | `data/j3shnipe/run/_PipelineCache` | the shader cache (never uploaded) |
 | `data/j3shnipe/logs/game.log` | the log of the last game (never uploaded) |
 
-This folder can be moved anywhere. The game itself is not included.
+This folder can be moved anywhere. The game itself is not included: its pictures in the launcher come from your own game folder.
 
 J3shnipe stands on the work of others: see [THANKS.txt](THANKS.txt) and the folder `licenses`.
