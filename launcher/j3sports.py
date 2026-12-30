@@ -102,21 +102,37 @@ def button(text, action, *classes, **props):
     return result
 
 
-def picture(file, width, height):
+def with_badge(cover, place):
+    """The cover with our badge at its place, if there is a white badge there (another cover stays as it is)."""
+    x, y, radius = (value * cover.get_width() for value in place)
+    left, top, size = round(x - radius), round(y - radius), round(2 * radius)
+    if left < 0 or top < 0 or left + size > cover.get_width() or top + size > cover.get_height():
+        return cover
+    at = round(y) * cover.get_rowstride() + round(x - radius * .85) * cover.get_n_channels()
+    if min(cover.get_pixels()[at:at + 3]) < 225:
+        return cover
+    ours = GdkPixbuf.Pixbuf.new_from_file(str(HOME / "assets/j3sports.png"))
+    scale = size / ours.get_width()
+    ours.composite(cover, left, top, size, size, left, top, scale, scale, GdkPixbuf.InterpType.HYPER, 255)
+    return cover
+
+
+def picture(file, width, height, badge=None):
     """A picture filling its place; an empty one when the file is missing or damaged."""
     result = Gtk.Picture(content_fit=Gtk.ContentFit.COVER, can_shrink=True, overflow=Gtk.Overflow.HIDDEN)
     if file is not None:
         try:
-            result.set_paintable(Gdk.Texture.new_for_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(str(file), width, height, True)))
+            pixels = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(file), width, height, True)
+            result.set_paintable(Gdk.Texture.new_for_pixbuf(with_badge(pixels, badge) if badge else pixels))
         except GLib.Error:
             pass
     return result
 
 
-def small(file, width, height):
+def small(file, width, height, badge=None):
     """A picture of exactly this size, sharp on scaled screens too: as an overlay its own size does not count."""
     result = Gtk.Overlay(child=Gtk.Box(width_request=width, height_request=height), halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
-    result.add_overlay(picture(file, width * 3, height * 3))
+    result.add_overlay(picture(file, width * 3, height * 3, badge))
     return result
 
 
@@ -141,7 +157,7 @@ class GameView(Gtk.Overlay):
 
     def build(self):
         self.dependent = []
-        self.set_child(picture(self.game.art("pic0.png", "pic1.png"), 2560, 1440))
+        self.set_child(picture(self.game.art("pic0.png", "pic1.png"), 2560, 1440, games.BADGES.get(self.game.key)))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=140)
         for name, content in (("Play", self.play_page()), ("Graphics", self.graphics_page()), ("Controls", self.controls_page()),
                               ("Game", self.game_page()), ("Log", self.log_page())):
@@ -391,7 +407,7 @@ class Window(Gtk.ApplicationWindow):
 
     def fill_tiles(self):
         for game in self.games:
-            art = small(game.art("icon0.png"), 104, 104)
+            art = small(game.art("icon0.png"), 104, 104, games.TILE_BADGES.get(game.key))
             self.tiles[game.key].set_child(box(art, label(game.short, xalign=0.5)))
 
     @staticmethod

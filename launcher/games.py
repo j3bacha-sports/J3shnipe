@@ -8,6 +8,11 @@ from pathlib import Path
 
 HOME = Path(__file__).resolve().parent.parent
 
+# Covers with a round white maker's badge that ours takes the place of, in the launcher only:
+# middle x, middle y and radius of ours as shares of the picture's width. A thin white rim stays around it.
+BADGES = {"nhl27": (976 / 3840, 960 / 3840, 183 / 3840)}
+TILE_BADGES = {"nhl27": (89.7 / 512, 81.8 / 512, 40 / 512)}
+
 DISPLAY = [
     ("resolution", "Resolution", "The size of the picture on the screen"),
     ("fullscreen", "Fullscreen", "Off: in a window"),
