@@ -164,7 +164,9 @@ def all_games():
     ]
     games, problems = [], []
     for key, look, folder in known:
-        folder = Path(places.get(key, folder))
+        # The build named in games.json, else the page that comes with J3Sports: every game is always shown.
+        named = Path(places.get(key, folder))
+        folder = named if (named / "launcher/launch.py").is_file() else folder
         if not (folder / "launcher/launch.py").is_file():
             continue
         try:

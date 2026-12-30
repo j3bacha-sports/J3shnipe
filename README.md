@@ -23,7 +23,7 @@ If `J3Sports.sh` does not open after a download as a ZIP file: `chmod +x J3Sport
 |---|---|
 | `j3shnipe_emu`, `cfgGlobal.json` | the J3shnipe build and its settings |
 | `launcher/` | J3Sports |
-| `games/ufc6/` | UFC 6: only its page and settings so far, it cannot be played yet |
+| `games/mlb26/`, `games/ufc6/` | MLB The Show 26 and UFC 6: only their pages so far, NHL 27 is the one you can play |
 | `source/` | the source code of J3shnipe |
 | `data/j3shnipe/run/_SaveData` | your saves (made on the first start, never uploaded) |
 | `data/j3shnipe/run/_PipelineCache` | the shader cache (never uploaded) |
