@@ -10,10 +10,10 @@ _spec.loader.exec_module(_shared)
 
 TITLE, SPEED_PATCH_VERSION = "PPSA23566", "01.005.000"
 FRAME_RATES = {"60": "", "120": "120"}
-# The starting set. Upscaling and picture settings follow once the game runs and they are tried.
+# FSR 4, frame generation and the game's own settings (ufc-settings.txt) belong to the build.
 RECOMMENDED = _shared.RECOMMENDED = {"resolution": "1440p", "fullscreen": True, "hdr": False, "stretch": False, "sync": "VSync",
                                      "frame_rate": "60", "anti_lag": False, "overlay": True,
-                                     "fixed_size": True, "ray_lighting": True, "all_hair": True, "short_intro": False}
+                                     "fixed_size": True, "ray_lighting": True, "all_hair": True, "short_intro": True}
 DEFAULTS = _shared.DEFAULTS = {"game": "", **RECOMMENDED, "trophies": False, "skip_intro": False, "language": "English (US)", "keys": {}}
 CHOICES = _shared.CHOICES = {"resolution": _shared.RESOLUTIONS, "frame_rate": FRAME_RATES, "sync": _shared.SYNC, "language": _shared.LANGUAGES}
 
@@ -44,6 +44,7 @@ def plan(settings, home, environment=None):
     """(arguments, environment) for the emulator. The page's settings win over the build's file."""
     env = dict(os.environ if environment is None else environment)
     build_env, extra = _shared.build_config(home)
+    build_env["KYTY_UFC_SET_FILE"] = str(Path(home) / "ufc-settings.txt")
     build_env["KYTY_PRESENT_STRETCH"] = "1" if settings["stretch"] else ""
     build_env["KYTY_ANTI_LAG"] = "1" if settings["anti_lag"] else ""
     build_env["KYTY_PLAY_VBLANK_HZ"] = FRAME_RATES[settings["frame_rate"]]

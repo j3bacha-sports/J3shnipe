@@ -1,0 +1,8 @@
+WorldRender.MotionBlurEnable=0
+WorldRender.MotionBlurForceOn=0
+EmitterSystem.MeshEmitterMotionBlurEnable=0
+GameRender.DynamicResolutionScaleEnable=0
+WorldRender.TemporalUpsampleMode=2053
+Ps5Display.PresentInterval=-1
+WorldRender.FrameSynthesisMode=2
+GlobalPostProcess.DofPreFrameSynthesis=1

@@ -37,9 +37,9 @@ RECOMMENDED = {'resolution': '1440p', 'fullscreen': True, 'hdr': True, 'hdr_whit
                'lighter': True, 'build_ahead': True, 'fast_clothes': True, 'smooth_cuts': True, 'fsr4': True, 'sharp_players': True, 'smooth_edges': True,
                'game_tables': True, 'no_photo_wait': True, 'real_buffers': True, 'sharpness': '25', 'thick_grass': False, 'card_draws': True,
                'full_shading': True, 'sharp_reflections': False, 'better_shading': True, 'sweat': True, 'soft_shadows': True, 'finer_players': True,
-               'player_budget': True, 'ray_shadows': True, 'clean_shadows': True, 'skin_ground': True, 'bounce_light': False, 'max_graphics': True,
+               'player_budget': True, 'ray_shadows': True, 'clean_shadows': True, 'skin_ground': True, 'eye_ground': True, 'blur_edge': True, 'bounce_light': False, 'max_graphics': True,
                'max_size': '1440p', 'frame_gen': True, 'ray_memory': True, 'neural': 'Large network', 'neural_size': '720 lines', 'neural_sharp': True,
-               'neural_outlines': True, 'neural_skin': True, 'neural_queue': True, 'input_hold': True, 'input_card': True, 'scene_skip': False,
+               'neural_outlines': True, 'neural_skin': True, 'neural_faces': True, 'neural_queue': True, 'input_hold': True, 'input_card': True, 'scene_skip': False,
                'card_flush': True, 'smooth_scenes': False, 'short_queue': False, 'fsr4_screen': True, 'wide_shading': False}
 # The game's own picture size, in its settings block (eboot 0x31bef9c: width at +0x30, height at +0x34).
 DRAW_1440 = "31befcc=2560,31befd0=1440"
@@ -49,6 +49,7 @@ MAX_SIZES = {"4K": ("fullshading4k", "finershading4k"), "3200x1800": ("fullshadi
              "1440p": ("fullshading", "finershading", "size1440", "skin1440")}
 # Neural rendering: which of the two networks (KYTY_NEURAL).
 SKIN_GROUND = "80"  # percent of the colour of grass and clay taken out of the light on skin and eyes
+EYE_GROUND = "85"  # percent of the grass and clay mirrored in the eyes taken away
 CLEAN_SHADOWS = "40"  # thousandths; the real sun is 5
 NEURAL = {"Off": "", "Small network": "1", "Large network": "2"}
 NEURAL_SIZES = {"720 lines": "720", "1080 lines": "1080"}
@@ -221,6 +222,10 @@ def plan(settings, home, environment=None):
         build_env["KYTY_MLB_RAYS_SOFTNESS"] = CLEAN_SHADOWS
     if settings["skin_ground"]:
         build_env["KYTY_MLB_SKIN_GROUND"] = SKIN_GROUND
+    if settings["eye_ground"]:
+        build_env["KYTY_MLB_EYE_GROUND"] = EYE_GROUND
+    if settings["blur_edge"]:
+        build_env["KYTY_MLB_BLUR_EDGE"] = "1"
     if not settings["fsr4"]:
         build_env["KYTY_MLB_BOUNCE"] = ""
     # The files of the network are the user's own, in the folder neural/ beside the emulator. It works on the HDR picture.
@@ -232,6 +237,8 @@ def plan(settings, home, environment=None):
         build_env["KYTY_NEURAL_POINT_MOTION"] = ""
     if not (neural and settings["neural_skin"]):
         build_env["KYTY_NEURAL_SKIN"] = ""
+    if not (neural and settings["neural_faces"]):
+        build_env["KYTY_NEURAL_FACES"] = ""
     if not settings["card_flush"]:
         build_env["KYTY_HW_FLUSH"] = ""
     if not settings["input_hold"]:

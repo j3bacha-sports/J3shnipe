@@ -68,6 +68,7 @@ MLB26 = [
         ('neural_sharp', 'Sharpen after neural rendering', 'FSR 4 sharpness is applied after the network instead of before it, so the network does not make sharpening noise stronger. The score and text are left alone', ('hdr', True)),
         ('neural_outlines', 'Cleaner moving outlines', "Neural rendering keeps the motion of a player and the background apart at the player's outline", ('hdr', True)),
         ('neural_skin', 'Smoother skin', 'Neural rendering puts less detail of its own on skin, so faces get fewer patches. Clothes and the field keep all of it', ('hdr', True)),
+        ('neural_faces', 'Clean faces', 'Takes out the small spots neural rendering paints on skin, and keeps skin and eyes from getting darker than the game draws them. Costs about half a millisecond per picture', ('hdr', True)),
         ('neural_queue', 'Neural rendering beside the drawing', 'The network works while the next picture is already being drawn. The same picture, more frames. A trial: turn it off if the controls feel slower or the picture less even', ('hdr', True)),
     ]),
     ("Sharpness", [
@@ -82,6 +83,8 @@ MLB26 = [
         ("bounce_light", "Bounced light on players", "Light from the ground and clothes near the camera", ("fsr4", True)),
         ("soft_shadows", "Lighter shadows on players", "Softer and less dark. Off: the game's own hard shadow", ("sharp_players", True)),
         ('skin_ground', 'Less ground colour on skin', "Faces, necks and eyes in the shade take on much less of the green of the grass and the orange of the clay. Sunlit skin, jerseys and brightness stay the same. Off: the game's own colour"),
+        ('eye_ground', 'Less grass mirrored in the eyes', "Brown eyes stay brown: the grass and clay mirrored in them are much weaker. The sky and the shine stay. Off: the game's own mirror"),
+        ('blur_edge', 'Smooth edges before a soft background', "Faces and caps get a clean edge where the background behind them is out of focus, instead of a dashed line. Off: the game's own edge"),
         ("better_shading", "Better soft shading", "In folds and where things touch. Turn it off if grass or crowd look grainy"),
         ("full_shading", "Full-size skin and soft shading", "At 1440p instead of 1080p", ("draw_1440", True)),
         ("sharp_reflections", "Sharper reflections", "Helmets, glasses and bats. Turn it off if they glitter from far away"),
@@ -114,7 +117,7 @@ MLB26 = [
 ]
 
 UFC6 = [
-    ("Display", [*DISPLAY, ("frame_rate", "Frame rate", "60 is the console's speed. 120 is not tried yet")]),
+    ("Display", [*DISPLAY, ("frame_rate", "Frame rate", "60 is the console's speed, and FSR frame generation shows it as 120. The game itself at 120 is not tried yet")]),
     ("Picture", [("fixed_size", "Steady 1440p picture", "The game keeps one picture size. Its own changing size caused picture errors and used up graphics memory for others"),
                  ("ray_lighting", "Ray traced lighting", "The game's own lighting. Very heavy: others got about 26 fps in the menu with it"),
                  ("all_hair", "Detailed hair for everybody", "Off: only the two fighters have it, the referee and the corner get simpler hair"),

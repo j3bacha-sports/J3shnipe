@@ -151,6 +151,7 @@
       "KYTY_NEURAL_QUEUE": "1",
       "KYTY_NEURAL_POINT_MOTION": "1",
       "KYTY_NEURAL_SKIN": "0",
+      "KYTY_NEURAL_FACES": "1",
       "KYTY_INPUT_HOLD": "8",
       "KYTY_INPUT_CARD": "12",
       "KYTY_SKIP_CLEARED_DEPTH_CPU": "1",

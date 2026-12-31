@@ -15,6 +15,10 @@ FXANDREI
 The changes to UFC 6 (games/ufc6/patches) come from fxandrei's KytyPS5-ufc6,
 shared under the GPL. Thank you.
 
+PEEPOXX
+Their work on UFC 6 (KytyPS5, shared under the GPL) showed what the game needs, such as
+a steady picture size. Thank you.
+
 SMAA AND UNIVERSALSCALERS
 The MLB build smooths edges with SMAA (Jorge Jimenez and others) and can talk to
 UniversalScalers-Vulkan (FireBurn). Both are shared under the MIT license. Thank you.
