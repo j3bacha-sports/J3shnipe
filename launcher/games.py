@@ -25,6 +25,7 @@ ONLINE = "nhl27"  # the game that can be played with friends
 TOOLS = ("Response and tools", [
     ("anti_lag", "AMD Anti-Lag 2", "Newer input in each frame. Turn it off if frames are uneven"),
     ("quick_triggers", "Quick triggers", "L2 and R2 answer at once. Off: the game's own short delay, if a quick tap gets lost"),
+    ("late_start", "Fresher controls", "Each picture starts later, with a newer controller read. Not with frame generation. Off if movement gets uneven"),
     ("game_first", "Game first", "Other programs, like a browser, wait while the game needs the processor"),
     ("overlay", "Performance overlay", "Shows the speed in the game"),
 ])

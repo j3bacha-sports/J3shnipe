@@ -158,9 +158,10 @@ BIG_CARD_ENV = {"KYTY_GC_TRIGGER_MB": "8500"}
 RECOMMENDED = {"resolution": "1440p", "fullscreen": True, "hdr": False, "stretch": False, "sync": "VSync", "frame_rate": "60",
                "upscaler": "FSR 4", "frame_gen": False, "render": "1440p", "fsr_quality": "Quality", "anti_lag": True,
                "overlay": False, "crowd": True, "ice_reflections": False, "full_shadows": True, "strand_hair": False,
-               "full_models": False, "quick_triggers": True, "game_first": True}
+               "full_models": False, "quick_triggers": True, "game_first": True,
+               "late_start": False}
 if RX_9000:
-    RECOMMENDED.update(hdr=True, frame_rate="120", fsr_quality="Native AA")
+    RECOMMENDED.update(hdr=True, frame_rate="120", fsr_quality="Native AA", late_start=True)
 else:
     RECOMMENDED["upscaler"] = "FSR 3"  # RX 6000 and 7000 can do FSR 4 too, but it takes them clearly more time
 if NVIDIA:

@@ -52,6 +52,8 @@ def prepare(settings, environment):
         env.update(KYTY_EVEN_PACING="1", KYTY_EVEN_SCENES="1", KYTY_FORCE_FLIP_RATE="0")
         if "KYTY_PLAY_VBLANK_HZ" in env:
             env["KYTY_MENU_VBLANK_HZ"] = env["KYTY_PLAY_VBLANK_HZ"]
+        if settings["late_start"] and "KYTY_REFLEX" not in env:
+            env["KYTY_START_HOLD"] = "3"  # finished pictures keep at least 3 ms of time to spare; the rest becomes shorter delay
     if "KYTY_REFLEX" in env:  # keeps the line of pictures short itself; these number the pictures too and would shut it out
         for name in ("KYTY_PRESENT_STATS", "KYTY_QUEUE_LIMIT", "KYTY_DRAIN_QUEUE", "KYTY_SCREEN_CLOCK"):
             env.pop(name, None)
