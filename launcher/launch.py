@@ -38,7 +38,8 @@ RESERVED_KEYS = {"Escape", "F1", "F2", "F7", "F8", "F11"}  # the emulator's own
 # The recommended graphics; the launcher's reset button goes back to them.
 RECOMMENDED = {"resolution": "1440p", "fullscreen": True, "hdr": True, "stretch": False, "sync": "VSync", "frame_rate": "120",
                "upscaler": "FSR 4", "frame_gen": False, "render": "1440p", "fsr_quality": "Native AA", "anti_lag": True,
-               "overlay": False, "crowd": True, "ice_reflections": False, "full_shadows": True, "strand_hair": False}
+               "overlay": False, "crowd": True, "ice_reflections": False, "full_shadows": True, "strand_hair": False,
+               "full_models": False, "quick_triggers": True, "game_first": True}
 DEFAULTS = {"game": "", **RECOMMENDED, "trophies": False, "skip_intro": False, "language": "English (US)", "keys": {}}
 CHOICES = {"resolution": RESOLUTIONS, "render": RENDER, "fsr_quality": FSR_QUALITY, "frame_rate": FRAME_RATES, "upscaler": UPSCALERS, "sync": SYNC,
            "language": LANGUAGES}

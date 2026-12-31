@@ -23,6 +23,8 @@ DISPLAY = [
 ]
 TOOLS = ("Response and tools", [
     ("anti_lag", "AMD Anti-Lag 2", "Newer input in each frame. Turn it off if frames are uneven"),
+    ("quick_triggers", "Quick triggers", "L2 and R2 answer at once. Off: the game's own short delay, if a quick tap gets lost"),
+    ("game_first", "Game first", "Other programs, like a browser, wait while the game needs the processor"),
     ("overlay", "Performance overlay", "Shows the speed in the game"),
 ])
 
@@ -41,6 +43,7 @@ NHL27 = [
         ("ice_reflections", "Ice reflections", "Players mirrored in the ice. Off is faster"),
         ("full_shadows", "Full shadows", "Off: shadows reach less far, faster"),
         ("strand_hair", "Strand hair", "Finer hair, drawn strand by strand. Costs speed: play can drop below 120"),
+        ("full_models", "Full player models", "Jerseys, gloves and skates with all their detail in play. Not tested yet, costs speed"),
     ]),
     TOOLS,
 ]

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Starts the game with the settings of the launcher. --check only shows them."""
+import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -30,6 +32,8 @@ def prepare(settings, environment):
     if not settings["full_shadows"]:
         detail.append("WorldRenderBase.ShadowmapSliceCount=2")
     detail.append("WorldRender.SubSurfaceScatteringEnable=1")  # light in the skin also in play, not only in scenes
+    if settings["quick_triggers"]:
+        detail.append("Input.EnableDelayedInputForAnalogueGamepadButtons=0")
     detail.append("Mesh.GlobalLodScale=1.25")  # finer models farther away (the game: 1); counts for the crowd too
     held = env["KYTY_NHL_SET"]
     if settings["strand_hair"]:
@@ -42,10 +46,38 @@ def prepare(settings, environment):
         env.update(KYTY_EVEN_PACING="1", KYTY_EVEN_SCENES="1", KYTY_FORCE_FLIP_RATE="0")
         if "KYTY_PLAY_VBLANK_HZ" in env:
             env["KYTY_MENU_VBLANK_HZ"] = env["KYTY_PLAY_VBLANK_HZ"]
-    wrinkles = HOME / "patches/referee-wrinkles.json"  # jersey wrinkles on the referees too
-    if wrinkles.is_file() and (launch.game_info(settings["game"]) or ("", "", ""))[1] == "PPSA34063":
-        args += ["--game-patch", str(wrinkles)]
+    names = ["referee-wrinkles"]  # jersey wrinkles on the referees too
+    if settings["full_models"]:
+        names.append("full-player-models")
+    if (launch.game_info(settings["game"]) or ("", "", ""))[1] == "PPSA34063" and (patch := game_patch(names)):
+        args += ["--game-patch", str(patch)]
     return args, env
+
+
+def game_patch(names):
+    """The one patch file the emulator takes: the chosen ones of patches/ in one. None when there is none."""
+    files = [f for name in names if (f := HOME / f"patches/{name}.json").is_file()]
+    if len(files) < 2:
+        return files[0] if files else None
+    parts = [json.loads(f.read_text()) for f in files]
+    both = {**parts[0], "mods": [mod for part in parts for mod in part["mods"]]}
+    out = DATA / "run/game-patches.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(both, indent=1))
+    return out
+
+
+def game_first(args):
+    """The start command with first claim on the processor against other programs; ends with the game, needs no password."""
+    if not shutil.which("systemd-run"):
+        return args
+    scope = ["systemd-run", "--user", "--scope", "--quiet", "--collect", "-p", "CPUWeight=10000", "--"]
+    try:
+        works = subprocess.run([*scope, "true"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL, timeout=5).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        works = False
+    return [*scope, *args] if works else args
 
 
 def main():
@@ -78,7 +110,8 @@ def main():
             old.unlink()
     try:
         with log_path.open("wb") as log:
-            return subprocess.call(args, cwd=DATA / "run", env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+            command = game_first(args) if settings["game_first"] else args
+            return subprocess.call(command, cwd=DATA / "run", env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
     finally:
         if helper:
             helper.terminate()

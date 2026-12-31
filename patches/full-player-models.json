@@ -1,0 +1,18 @@
+{
+ "id": "PPSA34063",
+ "version": "01.003.001",
+ "process": "eboot.bin",
+ "mods": [
+  {
+   "name": "Full player models in play (jersey, gloves, socks, skates, helmet), not the second step",
+   "enabled": true,
+   "memory": [
+    {
+     "offset": "0x7a652ff",
+     "off": "428b4c3004",
+     "on": "31c90f1f00"
+    }
+   ]
+  }
+ ]
+}
