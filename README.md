@@ -41,7 +41,7 @@ Not tested on a real NVIDIA card yet: a log from your first match helps a lot (s
 | DLSS and DLAA (not in this download) | yes | yes | yes |
 | DLSS frame generation (not in this download) | no | 2x | up to 4x |
 
-- The launcher shows the same choices for every NVIDIA card. Leave Smooth Motion off on RTX 20 and 30.
+- The launcher hides what your card cannot do: Smooth Motion on RTX 20 and 30, and the 3x and 4x choice on everything before RTX 50.
 - Use Smooth Motion or frame generation, not both.
 - With 10 GB of card memory or less, like many RTX 3080: close browsers and video programs before you play.
 - Resizable BAR: the launcher shows on the Game page, under This PC, whether it is on. RTX 30 cards may need an update of the card's own BIOS for it, from the card's maker.

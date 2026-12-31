@@ -173,7 +173,8 @@ class Game:
         """The graphics page: the described settings this build has, then those without a description yet."""
         have = {k for k in self.launch.DEFAULTS if k not in self.hidden}
         pages = [NVIDIA_PARTS.get(part[0], part) for part in self.pages] if "smooth_motion" in have else self.pages
-        result = [(title, [(*row, None)[:4] for row in rows if row[0] in have]) for title, rows in pages]
+        shown = have - getattr(self.launch, "NOT_ON_THIS_CARD", set())
+        result = [(title, [(*row, None)[:4] for row in rows if row[0] in shown]) for title, rows in pages]
         known = {row[0] for _, rows in pages for row in rows}
         new = [k for k in self.launch.DEFAULTS if k in have - known and (k in self.launch.CHOICES or isinstance(self.launch.DEFAULTS[k], bool))]
         result.append(("New trials", [(k, k.replace("_", " ").capitalize(), "New in this build, no description yet", None) for k in new]))

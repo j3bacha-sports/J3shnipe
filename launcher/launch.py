@@ -51,6 +51,18 @@ def has_nvidia(place="/sys/class/drm"):
     return False
 
 
+def nvidia_model(place="/sys/class/drm"):
+    """The PCI number of the newest NVIDIA card; 0 if this PC does not tell."""
+    numbers = [0]
+    for device in Path(place).glob("card[0-9]*/device"):
+        try:
+            if (device / "vendor").read_text().strip().lower() == "0x10de":
+                numbers.append(int((device / "device").read_text(), 16))
+        except (OSError, ValueError):
+            pass
+    return max(numbers)
+
+
 def memory_gb():
     try:
         return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
@@ -92,6 +104,14 @@ def has_dlss(place=Path(__file__).resolve().parent.parent / "nvidia"):
 
 
 NVIDIA = has_nvidia()
+MODEL = nvidia_model()
+# Settings of the NVIDIA page this card cannot use. An unknown card keeps them all.
+NOT_ON_THIS_CARD = set()
+if 0 < MODEL < 0x2b00:  # before RTX 50: one generated picture at most
+    DLSS_TIMES = {"2x": 2}
+    NOT_ON_THIS_CARD.add("dlss_times")
+if 0 < MODEL < 0x2600:  # before RTX 40: neither DLSS frame generation nor Smooth Motion
+    NOT_ON_THIS_CARD.add("smooth_motion")
 # Cards only: the graphics part of a processor (10.3.6 in many Ryzen, for one) must not count.
 FSR4_CHIPS = {(10, 3, 0), (10, 3, 2), (10, 3, 4), (10, 3, 5),  # Radeon RX 6000
               (11, 0, 0), (11, 0, 2), (11, 0, 3),  # RX 7000
@@ -255,7 +275,7 @@ def plan(settings, home, environment=None):
         build_env["KYTY_REFLEX"] = "1" if settings["anti_lag"] else ""
         # NVIDIA's driver makes pictures by itself. Never together with frame generation of the game.
         env.pop("NVPRESENT_ENABLE_SMOOTH_MOTION", None)
-        if settings["smooth_motion"] and not generate:
+        if settings["smooth_motion"] and not generate and "smooth_motion" not in NOT_ON_THIS_CARD:
             env["NVPRESENT_ENABLE_SMOOTH_MOTION"] = "1"
     for name in [n for n in {**env, **build_env} if n.startswith(("KYTY_DLSS", "KYTY_XESS"))]:
         build_env[name] = ""  # another upscaler would take the frame before FSR

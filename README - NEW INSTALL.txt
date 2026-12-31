@@ -42,7 +42,8 @@ NVIDIA CARDS
   HDR. Play one match like that, then change one thing at a time.
 - DLSS is NOT in this download: it needs files from NVIDIA that we do not
   include. Use FSR 2 or FSR 3. FSR 3 also has frame generation.
-- RTX 20 and 30: leave NVIDIA Smooth Motion off, it needs RTX 40 or newer.
+- The launcher hides what your card cannot do, such as NVIDIA Smooth Motion on
+  RTX 20 and 30.
 - This is for NHL 27. MLB and UFC 6 have no NVIDIA settings yet.
 - What each card can do: see "NVIDIA cards" in README.md.
 
