@@ -1,6 +1,8 @@
 """The settings of the launcher, and what they mean for the emulator."""
+import functools
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -70,8 +72,30 @@ def memory_gb():
         return 0
 
 
+def nvidia_driver(file="/proc/driver/nvidia/version"):
+    """The version of NVIDIA's own driver as (580, 95); None when it is not running."""
+    try:
+        found = re.search(r"Module.*?\s(\d+)\.(\d+)", Path(file).read_text())
+    except OSError:
+        return None
+    return (int(found[1]), int(found[2])) if found else None
+
+
+@functools.lru_cache(maxsize=None)
+def nvidia_memory_gb():
+    """The memory of the largest NVIDIA card, from the tool that comes with its driver; 0 if this PC does not tell."""
+    try:
+        text = subprocess.run(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"],
+                              capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return 0
+    return max((int(line) for line in text.split() if line.isdigit()), default=0) / 1024
+
+
 def card_memory_gb(place="/sys/class/drm"):
-    """The memory of the largest AMD card; 0 if this PC does not tell."""
+    """The memory of the card the game plays on, the largest one; 0 if this PC does not tell."""
+    if has_nvidia(place):  # not the graphics part of an AMD processor beside it
+        return nvidia_memory_gb()
     sizes = [0]
     for file in Path(place).glob("card[0-9]*/device/mem_info_vram_total"):
         try:

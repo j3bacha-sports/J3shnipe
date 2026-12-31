@@ -18,6 +18,7 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 sys.dont_write_bytecode = True  # no caches in the build folders
 import games
+import launch
 import online
 import splinter
 
@@ -89,11 +90,18 @@ def this_pc():
         text = subprocess.run(["vulkaninfo", "--summary"], capture_output=True, text=True, timeout=10).stdout
     except (OSError, subprocess.TimeoutExpired):
         text = ""
+    cards = re.split(r"^GPU\d+:", text, flags=re.M)[1:]
+    text = ([c for c in cards if "DISCRETE_GPU" in c] or cards or [text])[-1]  # the one the game takes, not the graphics part of the processor
     name = re.search(r"deviceName\s*=\s*(.*?)(?: \(|$)", text, re.M)
     driver = re.search(r"driverInfo\s*=\s*(.*)", text)
-    lines.append(("GRAPHICS CARD", name[1] if name else "Not known", driver[1] if driver else "Vulkan driver not known"))
-    vram = max((int(read(p) or 0) for p in Path("/sys/class/drm").glob("card*/device/mem_info_vram_total")), default=0)
-    lines.append(("VIDEO MEMORY", f"{vram / 2**30:.0f} GB" if vram else "Not known", ""))
+    note = driver[1] if driver else "Vulkan driver not known"
+    if launch.NVIDIA and (version := launch.nvidia_driver()) is None:
+        note = "NVIDIA's own driver is not running. The game needs it, 580 or newer"
+    elif launch.NVIDIA and version[0] < 580:
+        note = f"Driver {version[0]}.{version[1]:02} is too old: the game needs 580 or newer"
+    lines.append(("GRAPHICS CARD", name[1] if name else "Not known", note))
+    vram = launch.card_memory_gb()
+    lines.append(("VIDEO MEMORY", f"{vram:.0f} GB" if vram else "Not known", ""))
     if (bar := resizable_bar()) is not None:
         lines.append(("RESIZABLE BAR", "On" if bar else "Off", "" if bar else
                       "The game is slower without it. In the BIOS turn on Above 4G Decoding and Re-Size BAR Support, and turn CSM off"))
