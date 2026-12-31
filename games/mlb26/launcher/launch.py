@@ -46,6 +46,15 @@ RECOMMENDED = {'resolution': '1440p', 'fullscreen': True, 'hdr': True, 'hdr_whit
                'max_size': '1440p', 'frame_gen': True, 'ray_memory': True, 'neural': 'Large network', 'neural_size': '720 lines', 'neural_sharp': True,
                'neural_outlines': True, 'neural_skin': True, 'neural_faces': True, 'neural_queue': True, 'input_hold': True, 'input_card': True, 'scene_skip': False,
                'card_flush': True, 'smooth_scenes': False, 'short_queue': False, 'fsr4_screen': True, 'wide_shading': False, 'game_first': True}
+# A lighter first start for a card that is not a Radeon RX 9000 with 16 GB. Saved settings always win over it.
+CAREFUL = not _shared.RX_9000 or _shared.card_memory_gb() < 15
+if CAREFUL:
+    RECOMMENDED.update(max_graphics=False, frame_rate="60", sync="VSync", hdr=False, frame_gen=False, neural="Off", ray_shadows=False,
+                       finer_players=False, player_budget=False)
+NOT_ON_THIS_CARD = set()  # settings the launcher hides
+if _shared.NVIDIA:
+    RECOMMENDED.update(fsr4=False, anti_lag=False)
+    NOT_ON_THIS_CARD.add("anti_lag")  # AMD's
 # The game's own picture size, in its settings block (eboot 0x31bef9c: width at +0x30, height at +0x34).
 DRAW_1440 = "31befcc=2560,31befd0=1440"
 DEFAULTS = {"game": "", **RECOMMENDED, "trophies": False, "skip_intro": False, "language": "English (US)", "keys": {}}
@@ -184,6 +193,8 @@ def adapt(build_env):
         build_env["KYTY_FSR4_VERSION"] = "3.1"
         if build_env.get("KYTY_FSR_FG_VERSION"):
             build_env["KYTY_FSR_FG_VERSION"] = "3.1"
+    if _shared.NVIDIA:  # tuned on an AMD card; an empty value takes the switch away
+        build_env.update(KYTY_HW_FLUSH="", KYTY_ANTI_LAG="")
 
 
 def plan(settings, home, environment=None):

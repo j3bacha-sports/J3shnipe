@@ -14,6 +14,11 @@ FRAME_RATES = {"60": "", "120": "120"}
 RECOMMENDED = _shared.RECOMMENDED = {"resolution": "1440p", "fullscreen": True, "hdr": False, "stretch": False, "sync": "VSync",
                                      "frame_rate": "60", "anti_lag": False, "overlay": True,
                                      "fixed_size": True, "ray_lighting": True, "all_hair": True, "short_intro": True, "game_first": True}
+# A lighter first start for a card that is not a Radeon RX 9000 with 16 GB. Saved settings always win over it.
+CAREFUL = not _shared.RX_9000 or _shared.card_memory_gb() < 15
+if CAREFUL:
+    RECOMMENDED.update(ray_lighting=False, all_hair=False)
+NOT_ON_THIS_CARD = {"anti_lag"} if _shared.NVIDIA else set()  # settings the launcher hides: AMD's
 DEFAULTS = _shared.DEFAULTS = {"game": "", **RECOMMENDED, "trophies": False, "skip_intro": False, "language": "English (US)", "keys": {}}
 CHOICES = _shared.CHOICES = {"resolution": _shared.RESOLUTIONS, "frame_rate": FRAME_RATES, "sync": _shared.SYNC, "language": _shared.LANGUAGES}
 
@@ -51,6 +56,8 @@ def adapt(build_env):
         build_env["KYTY_FSR4_VERSION"] = "3.1"
         if build_env.get("KYTY_FSR_FG_VERSION"):
             build_env["KYTY_FSR_FG_VERSION"] = "3.1"
+    if _shared.NVIDIA:  # tuned on an AMD card; an empty value takes the switch away
+        build_env.update(KYTY_HW_FLUSH="", KYTY_ANTI_LAG="")
 
 
 def plan(settings, home, environment=None):

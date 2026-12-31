@@ -44,14 +44,21 @@ NVIDIA CARDS
   include. Use FSR 2 or FSR 3. FSR 3 also has frame generation.
 - The launcher hides what your card cannot do, such as NVIDIA Smooth Motion on
   RTX 20 and 30.
-- This is for NHL 27. MLB and UFC 6 have no NVIDIA settings yet.
+- MLB and UFC 6 start with lighter settings on NVIDIA too, but are less ready
+  for it than NHL 27. Start with NHL 27.
 - What each card can do: see "NVIDIA cards" in README.md.
 
 
 GOOD TO KNOW
 
-- The launcher picks careful graphics settings for your card. Change one thing
-  at a time on the Graphics page.
+- The first time, each game starts with lighter graphics unless you have a
+  Radeon RX 9000 with 16 GB. Change one thing at a time on the Graphics page.
+- Opened MLB or UFC here before and it runs badly? Your saved settings stay as
+  they were. Turn these off on the Graphics page:
+    MLB   Maximum graphics, FSR frame generation, Neural rendering, HDR,
+          Ray traced player shadows. Set Frame rate to 60.
+          NVIDIA: also AMD FSR 4.
+    UFC   Ray traced lighting, Detailed hair for everybody.
 - Card with 12 GB or less: close browsers and video programs before you play.
 - Playing online with friends needs this too, on Arch or CachyOS:
     sudo pacman -S sdl3 ffmpeg opus libsodium

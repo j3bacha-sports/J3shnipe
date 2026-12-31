@@ -27,9 +27,11 @@ If `J3Sports.sh` does not open after a download as a ZIP file: `chmod +x J3Sport
 
 ## NVIDIA cards
 
-Not tested on a real NVIDIA card yet: a log from your first match helps a lot (see [If something is wrong](#if-something-is-wrong)). The NVIDIA settings are for NHL 27; MLB and UFC 6 have none of their own yet.
+Not tested on a real NVIDIA card yet: a log from your first match helps a lot (see [If something is wrong](#if-something-is-wrong)). NHL 27 is the most ready for it. MLB and UFC 6 only start with lighter settings, and still miss a shader setting that NHL 27 uses on NVIDIA, so they may show picture errors.
 
-**First start:** the launcher sees the card and chooses safe settings: FSR 2, 60 fps, no HDR. Leave them for the first match, then change one thing at a time: first 120 fps, then HDR.
+**First start of NHL 27:** the launcher sees the card and chooses safe settings: FSR 2, 60 fps, no HDR. Leave them for the first match, then change one thing at a time: first 120 fps, then HDR.
+
+**First start of MLB and UFC 6:** on every card except a Radeon RX 9000 with 16 GB they start lighter. MLB: no Maximum graphics, frame generation, neural rendering, HDR or ray traced shadows, 60 fps, and on NVIDIA no FSR. UFC 6: no ray traced lighting, and simpler hair for the referee and the corner. Settings you saved before stay as they are.
 
 **DLSS is not in this download.** It needs files from NVIDIA that we do not include, so the launcher does not list DLSS, and NVIDIA's own frame generation is missing with it. Use FSR 2 or FSR 3 instead. FSR 3 is AMD's, is made for NVIDIA cards too, and has frame generation.
 
