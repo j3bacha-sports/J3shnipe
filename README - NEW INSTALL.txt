@@ -35,6 +35,18 @@ The first start and the first match stutter while the game's shaders are
 built. That gets better by itself.
 
 
+NVIDIA CARDS
+
+- Not tested on a real NVIDIA card yet. A log from your first match helps.
+- The launcher sees the card and starts with safe settings: FSR 2, 60 fps, no
+  HDR. Play one match like that, then change one thing at a time.
+- DLSS is NOT in this download: it needs files from NVIDIA that we do not
+  include. Use FSR 2 or FSR 3. FSR 3 also has frame generation.
+- RTX 20 and 30: leave NVIDIA Smooth Motion off, it needs RTX 40 or newer.
+- This is for NHL 27. MLB and UFC 6 have no NVIDIA settings yet.
+- What each card can do: see "NVIDIA cards" in README.md.
+
+
 GOOD TO KNOW
 
 - The launcher picks careful graphics settings for your card. Change one thing

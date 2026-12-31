@@ -25,19 +25,28 @@ An older J3Sports or J3sportsbeta folder on this PC: leave it beside this one un
 
 If `J3Sports.sh` does not open after a download as a ZIP file: `chmod +x J3Sports.sh j3shnipe_emu tools/keepawake tools/j3link games/mlb26/kyty_emulator games/mlb26/tools/keepawake games/ufc6/j3shnipe_emu`
 
-## NVIDIA, first start
+## NVIDIA cards
 
-The launcher sees the card and chooses safe settings: FSR 2, 60 fps, no HDR. Leave them for the first match, then change one thing at a time: first 120 fps, then HDR.
+Not tested on a real NVIDIA card yet: a log from your first match helps a lot (see [If something is wrong](#if-something-is-wrong)). The NVIDIA settings are for NHL 27; MLB and UFC 6 have none of their own yet.
 
-Once that runs steadily, try these on the Graphics page, one at a time. None of them has run on a real NVIDIA card yet:
+**First start:** the launcher sees the card and chooses safe settings: FSR 2, 60 fps, no HDR. Leave them for the first match, then change one thing at a time: first 120 fps, then HDR.
 
-- **DLSS**: NVIDIA's upscaler, for RTX cards. With Native AA it is DLAA, the sharpest. It is listed only if NVIDIA's files are in the folder `nvidia`.
-- **NVIDIA Reflex**: newer input in each frame.
-- **Frame generation** with DLSS: 2x on RTX 40, up to 4x on RTX 50. For a 240 Hz screen: frame rate Unlimited and 4x, the game then plays at 60. Older cards use AMD's.
-- **NVIDIA Smooth Motion**: the driver's own frame generation, RTX 40 and 50. Use one or the other.
+**DLSS is not in this download.** It needs files from NVIDIA that we do not include, so the launcher does not list DLSS, and NVIDIA's own frame generation is missing with it. Use FSR 2 or FSR 3 instead. FSR 3 is AMD's, is made for NVIDIA cards too, and has frame generation.
 
-If the card or driver refuses one of them, the game goes on without it and says why in the log (lines with NHL27DLSS, NHL27NVFG and REFLEX).
-On a 32:9 screen the picture is 16:9 with black bars at the sides.
+| | RTX 20 and 30 | RTX 40 | RTX 50 |
+|---|---|---|---|
+| FSR 2, FSR 3, FSR 3 frame generation | yes | yes | yes |
+| NVIDIA Reflex: newer input in each frame | yes | yes | yes |
+| NVIDIA Smooth Motion: the driver makes pictures | no | yes | yes |
+| DLSS and DLAA (not in this download) | yes | yes | yes |
+| DLSS frame generation (not in this download) | no | 2x | up to 4x |
+
+- The launcher shows the same choices for every NVIDIA card. Leave Smooth Motion off on RTX 20 and 30.
+- Use Smooth Motion or frame generation, not both.
+- With 10 GB of card memory or less, like many RTX 3080: close browsers and video programs before you play.
+- Resizable BAR: the launcher shows on the Game page, under This PC, whether it is on. RTX 30 cards may need an update of the card's own BIOS for it, from the card's maker.
+- If the card or driver refuses something, the game goes on without it and says why in the log (lines with NHL27DLSS, NHL27NVFG and REFLEX).
+- On a 32:9 screen the picture is 16:9 with black bars at the sides.
 
 ## Splinter Edition (motion rig)
 
