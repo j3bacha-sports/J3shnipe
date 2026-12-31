@@ -1,8 +1,13 @@
 """The settings of the launcher, and what they mean for the emulator."""
+import importlib.util
 import json
 import os
 import subprocess
 from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location("launch_shared_mlb26", Path(__file__).resolve().parents[3] / "launcher/launch.py")
+_shared = importlib.util.module_from_spec(_spec)  # what this PC has: memory and card
+_spec.loader.exec_module(_shared)
 
 RESOLUTIONS = {"720p": (1280, 720), "1080p": (1920, 1080), "1440p": (2560, 1440), "4K": (3840, 2160)}
 # The game itself runs at 60 on the console; 120 is offered for trying, not proven yet.
@@ -40,7 +45,7 @@ RECOMMENDED = {'resolution': '1440p', 'fullscreen': True, 'hdr': True, 'hdr_whit
                'player_budget': True, 'ray_shadows': True, 'clean_shadows': True, 'skin_ground': True, 'eye_ground': True, 'blur_edge': True, 'bounce_light': False, 'max_graphics': True,
                'max_size': '1440p', 'frame_gen': True, 'ray_memory': True, 'neural': 'Large network', 'neural_size': '720 lines', 'neural_sharp': True,
                'neural_outlines': True, 'neural_skin': True, 'neural_faces': True, 'neural_queue': True, 'input_hold': True, 'input_card': True, 'scene_skip': False,
-               'card_flush': True, 'smooth_scenes': False, 'short_queue': False, 'fsr4_screen': True, 'wide_shading': False}
+               'card_flush': True, 'smooth_scenes': False, 'short_queue': False, 'fsr4_screen': True, 'wide_shading': False, 'game_first': True}
 # The game's own picture size, in its settings block (eboot 0x31bef9c: width at +0x30, height at +0x34).
 DRAW_1440 = "31befcc=2560,31befd0=1440"
 DEFAULTS = {"game": "", **RECOMMENDED, "trophies": False, "skip_intro": False, "language": "English (US)", "keys": {}}
@@ -169,6 +174,18 @@ def start_error(emulator):
     return "this Linux is missing something or too old: " + (missing[0].split(": ", 1)[-1] if missing else "unknown library")
 
 
+def adapt(build_env):
+    """cfgGlobal.json has the values of a PC with 32 GB, a 16 GB card and a Radeon RX 9000. Smaller PCs and other cards get careful ones."""
+    if _shared.memory_gb() < 24:
+        build_env.update(KYTY_UPLOAD_RING_MB="512", KYTY_GUEST_HUGE_VIEWS="0", KYTY_GUEST_HUGE_PAGES="0")
+    if _shared.card_memory_gb() < 15:
+        build_env.update(KYTY_GC_TRIGGER_MB="7500", KYTY_GC_SMALL_CARD="2", KYTY_GC_CRITICAL_MARGIN_MB="640")
+    if not _shared.RX_9000:  # version 4 takes RX 6000 and 7000 clearly more time
+        build_env["KYTY_FSR4_VERSION"] = "3.1"
+        if build_env.get("KYTY_FSR_FG_VERSION"):
+            build_env["KYTY_FSR_FG_VERSION"] = "3.1"
+
+
 def plan(settings, home, environment=None):
     """(arguments, environment) for the emulator. The page's settings win over the build's file."""
     env = dict(os.environ if environment is None else environment)
@@ -273,6 +290,7 @@ def plan(settings, home, environment=None):
     if frame_gen and settings["short_queue"]:
         frame_gen["KYTY_QUEUE_LIMIT"] = "2,1"
     build_env.update(frame_gen)
+    adapt(build_env)
     for name, value in build_env.items():
         if value == "":
             env.pop(name, None)

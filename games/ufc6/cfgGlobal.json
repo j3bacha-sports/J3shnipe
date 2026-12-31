@@ -108,7 +108,7 @@
       "KYTY_UNMAP_COPY_RANGE": "1",
       "KYTY_UNMAP_DISCARD": "1",
       "KYTY_UPLOAD_RING_MB": "2048",
-      "KYTY_UPLOAD_TRACE": "1",
+      "KYTY_UPLOAD_TRACE": "0",
       "KYTY_WORKGROUP_BUFFER_SYNC": "1",
       "KYTY_WRITE_COVER_SKIP": "1",
       "KYTY_ZERO_DWORD_OFFSET": "1",
@@ -129,7 +129,19 @@
       "KYTY_HDR_NITS": "800",
       "KYTY_FG_CAMERA": "1",
       "KYTY_UFC_OFFLINE": "15",
-      "KYTY_FSR_FG_KEEP": "2"
+      "KYTY_FSR_FG_KEEP": "2",
+      "KYTY_BIND_AHEAD": "1",
+      "KYTY_CHECK_GATE": "1",
+      "KYTY_CLEAR_REGISTER_INTEGER": "1",
+      "KYTY_FG_HELD_COUNTER": "1",
+      "KYTY_FG_SHOW_QUEUE": "1",
+      "KYTY_GUEST_HUGE_GATE": "256",
+      "KYTY_PAGE_HASH_WIDE": "1",
+      "KYTY_SCREEN_CLOCK_PLAY": "1",
+      "KYTY_SHARP_DOWNSCALE": "1",
+      "KYTY_SHOW_PANEL": "1",
+      "KYTY_UFC_SORT_GUARD": "1",
+      "KYTY_VBLANK_NO_CATCH_UP": "1"
     },
     "extra_args": ""
   }

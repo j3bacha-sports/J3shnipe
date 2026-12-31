@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Starts UFC 6 with the settings of the launcher. --check only shows them."""
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -11,6 +12,19 @@ import launch
 
 HOME = Path(__file__).resolve().parent.parent
 DATA = HOME / "data/j3shnipe"
+
+
+def game_first(args):
+    """The start command with first claim on the processor against other programs; ends with the game, needs no password."""
+    if not shutil.which("systemd-run"):
+        return args
+    scope = ["systemd-run", "--user", "--scope", "--quiet", "--collect", "-p", "CPUWeight=10000", "--"]
+    try:
+        works = subprocess.run([*scope, "true"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL, timeout=5).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        works = False
+    return [*scope, *args] if works else args
 
 
 def main():
@@ -32,7 +46,7 @@ def main():
         for old in sorted((DATA / "logs").glob("game-*.log"), key=lambda p: p.stat().st_mtime)[:-10]:
             old.unlink()
     with log_path.open("wb") as log:
-        return subprocess.call(args, cwd=DATA / "run", env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+        return subprocess.call(game_first(args) if settings.get("game_first", True) else args, cwd=DATA / "run", env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
 
 
 if __name__ == "__main__":

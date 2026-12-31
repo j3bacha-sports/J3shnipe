@@ -18,6 +18,8 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 sys.dont_write_bytecode = True  # no caches in the build folders
 import games
+import online
+import splinter
 
 HOME = Path(__file__).resolve().parent.parent
 TEST = HOME.name.endswith("Test")  # the folder for trying new builds
@@ -60,6 +62,21 @@ def folder_size(path):
     return f"{total / 1e6:,.1f} MB" if total < 1e7 else f"{total / 1e6:,.0f} MB"
 
 
+def resizable_bar(place="/sys/class/drm"):
+    """Whether the processor can reach all of the graphics card's memory; None if this PC does not tell."""
+    cards = []
+    for device in Path(place).glob("card[0-9]*/device"):
+        try:
+            regions = [[int(part, 16) for part in line.split()[:2]] for line in (device / "resource").read_text().splitlines()]
+            window = max(end - start + 1 for start, end in regions if end)
+            nvidia = (device / "vendor").read_text().strip() == "0x10de"  # does not tell its size here
+            size = 0 if nvidia else int((device / "mem_info_vram_total").read_text())
+        except (OSError, ValueError):
+            continue
+        cards.append((nvidia, size, window > 2**30 if nvidia else window >= size / 2))
+    return max(cards)[2] if cards else None  # the card the game plays on, not the graphics part of the processor
+
+
 def this_pc():
     """(heading, value, note) lines about the PC."""
     def read(path):
@@ -77,6 +94,9 @@ def this_pc():
     lines.append(("GRAPHICS CARD", name[1] if name else "Not known", driver[1] if driver else "Vulkan driver not known"))
     vram = max((int(read(p) or 0) for p in Path("/sys/class/drm").glob("card*/device/mem_info_vram_total")), default=0)
     lines.append(("VIDEO MEMORY", f"{vram / 2**30:.0f} GB" if vram else "Not known", ""))
+    if (bar := resizable_bar()) is not None:
+        lines.append(("RESIZABLE BAR", "On" if bar else "Off", "" if bar else
+                      "The game is slower without it. In the BIOS turn on Above 4G Decoding and Re-Size BAR Support, and turn CSM off"))
     cpu = re.search(r"model name\s*:\s*(.*)", read("/proc/cpuinfo"))
     memory = {k: int(v) / 2**20 for k, v in re.findall(r"(\w+):\s+(\d+) kB", read("/proc/meminfo"))}
     lines.append(("PROCESSOR", cpu[1].strip() if cpu else "Not known", f"{memory.get('MemTotal', 0):.0f} GB of memory"))
@@ -160,7 +180,7 @@ class GameView(Gtk.Overlay):
         self.set_child(picture(self.game.art("pic0.png", "pic1.png"), 2560, 1440, games.BADGES.get(self.game.key)))
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=140)
         for name, content in (("Play", self.play_page()), ("Graphics", self.graphics_page()), ("Controls", self.controls_page()),
-                              ("Game", self.game_page()), ("Log", self.log_page())):
+                              ("Game", self.game_page()), ("Log", self.log_page()), ("Online", self.online_page())):
             self.stack.add_named(content, name)
         self.add_overlay(self.stack)
         self.refresh()
@@ -179,8 +199,60 @@ class GameView(Gtk.Overlay):
         self.play = button("", self.on_play, "play")
         words = box(self.info, self.title, self.chips, spacing=10, hexpand=True, valign=Gtk.Align.END)
         self.play.set_valign(Gtk.Align.END)
-        return box(box(words, self.play, vertical=False, spacing=30, valign=Gtk.Align.END, vexpand=True, margin_start=40, margin_end=40,
-                       margin_bottom=22), css_classes=["shade"], vexpand=True, hexpand=True)
+        line = box(words, self.play, vertical=False, spacing=30, valign=Gtk.Align.END, vexpand=True, margin_start=40, margin_end=40,
+                   margin_bottom=22)
+        parts = [line, self.splinter_card()] if "splinter" in self.game.settings else [line]
+        return box(*parts, css_classes=["shade"], vexpand=True, hexpand=True)
+
+    def online_page(self):
+        """Playing with friends (online.py): NHL 27 for now."""
+        if self.game.key == games.ONLINE and self.window.online:
+            return online.page(self.window.online, self.window, sys.modules[__name__])
+        return page(box(label("Playing with friends works with NHL 27 for now.", "dim"), css_classes=["card"]))
+
+    def splinter_card(self):
+        """Splinter Edition: motion data for a rig over UDP (splinter.py)."""
+        s = self.game.settings
+        on = Gtk.Switch(active=s["splinter"], valign=Gtk.Align.CENTER)
+        address = Gtk.Entry(text=s["rig_ip"], placeholder_text="IP of the rig's PC", width_chars=16, valign=Gtk.Align.CENTER)
+        port = Gtk.Entry(text=s["rig_port"], width_chars=6, max_length=5, valign=Gtk.Align.CENTER)
+
+        def drop(setting):
+            names = list(self.game.launch.CHOICES[setting])
+            widget = Gtk.DropDown.new_from_strings(names)
+            widget.set_selected(names.index(s[setting]))
+            widget.set_valign(Gtk.Align.CENTER)
+            widget.connect("notify::selected", lambda d, _p: self.change(**{setting: names[d.get_selected()]}))
+            return widget
+        address.connect("changed", lambda e: self.change(rig_ip=e.get_text().strip()))
+        port.connect("changed", lambda e: self.change(rig_port=e.get_text().strip()))
+        details = box(label("IP", "dim"), address, label("Port", "dim"), port, drop("rig_feel"), drop("rig_strength"), button("Test rig", self.on_test_rig),
+                      vertical=False, spacing=12, visible=s["splinter"], css_classes=["rig"])
+
+        def switched(widget, _p):
+            details.set_visible(widget.get_active())
+            self.change(splinter=widget.get_active())
+        on.connect("notify::active", switched)
+        note = "Experimental: sends motion to a rig over the network. In SimHub choose DiRT Rally 2.0. Keep the rig's stop button in reach"
+        head = box(box(label("Splinter Edition", "name"), label(note, "dim", wrap=True), hexpand=True, valign=Gtk.Align.CENTER), on, vertical=False, spacing=20)
+        return box(head, details, spacing=14, css_classes=["card"], margin_start=40, margin_end=40, margin_bottom=24)
+
+    def on_test_rig(self):
+        s, window = self.game.load(), self.window
+        if window.rig_test and window.rig_test.poll() is None:
+            window.rig_test.terminate()
+            return window.say("The rig test stops.")
+        if window.online and window.online.mode == "join":
+            return window.say("Leave your friend's game before testing the rig.", bad=True)
+        if window.running or window.process:
+            return window.say("Close the game before testing the rig.", bad=True)
+        try:
+            address, port = splinter.check(s["rig_ip"], s["rig_port"])
+            window.rig_test = subprocess.Popen([sys.executable, "-B", HOME / "launcher/splinter.py", "--test", address, str(port), s["rig_strength"]],
+                                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except (OSError, ValueError) as error:
+            return window.say(str(error), bad=True)
+        window.say("Rig test: about a minute, all six directions. Press again to stop.")
 
     def graphics_page(self):
         cards = []
@@ -281,7 +353,7 @@ class GameView(Gtk.Overlay):
             self.chips.append(label(text, "chip"))
         self.path.set_label(s["game"] or "No game chosen yet")
         for line, setting, value in self.dependent:
-            line.set_sensitive(s[setting] == value)
+            line.set_sensitive(s[setting] in value if isinstance(value, tuple) else s[setting] == value)
         for control, key in game.launch.keys_of(s).items():
             self.key_buttons[control].set_label("Press a key…" if control == self.waiting else key)
         self.window.update_play()
@@ -303,7 +375,7 @@ class GameView(Gtk.Overlay):
         dll = (self.game.folder / "fsr4/amd_fidelityfx_upscaler_vk.dll").is_file()
         self.pc.remove(self.pc.get_first_child())
         for i, (heading, value, note) in enumerate([*lines, ("FSR 4", "Ready" if dll else "File missing", "AMD's upscaler")]):
-            self.pc.append(row(heading.capitalize() if heading != "FSR 4" else heading, note, label(value, "big"), i == 0))
+            self.pc.append(row({"FSR 4": "FSR 4", "RESIZABLE BAR": "Resizable BAR"}.get(heading, heading.capitalize()), note, label(value, "big"), i == 0))
         return False
 
     def read_log(self):
@@ -368,7 +440,9 @@ class Window(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="J3Sports Test" if TEST else "J3Sports", default_width=1360, default_height=820)
         self.games, problems = games.all_games()
+        self.online = online.Link(HOME) if online.program(HOME).is_file() else None
         self.process, self.starting, self.running, self.stopping, self.since, self.views, self.tiles = None, None, None, False, 0.0, {}, {}
+        self.rig_test = None
         self.status = label("", "dim", ellipsize=Pango.EllipsizeMode.END, xalign=1)
         self.status.set_size_request(250, -1)
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=220, hexpand=True, vexpand=True)
@@ -376,7 +450,7 @@ class Window(Gtk.ApplicationWindow):
         if TEST:
             logo.append(label("TEST", "chip", valign=Gtk.Align.CENTER))
         tabs, self.tabs = box(vertical=False, css_classes=["tabs"]), {}
-        for name in ("Play", "Graphics", "Controls", "Game", "Log"):
+        for name in ("Play", *(["Online"] if self.online else []), "Graphics", "Controls", "Game", "Log"):
             tab = Gtk.ToggleButton(label=name, group=next(iter(self.tabs.values()), None))
             tab.connect("toggled", lambda b, n=name: b.get_active() and self.view and self.view.show(n))
             tabs.append(tab)
@@ -485,6 +559,10 @@ class Window(Gtk.ApplicationWindow):
                     os.kill(number, signal.SIGKILL if self.stopping else signal.SIGTERM)
             self.stopping = True
             return self.say("Closing…")
+        if self.rig_test and self.rig_test.poll() is None:
+            return self.say("The rig test is still running.", bad=True)
+        if self.online and self.online.mode == "join":
+            return self.say("Leave your friend's game first: page Online.", bad=True)
         if active or self.process:
             return self.say("A game is already running: close it first.", bad=True)
         if (error := game.launch.start_error(game.emulator)) is not None:
@@ -494,7 +572,9 @@ class Window(Gtk.ApplicationWindow):
                 folder.mkdir(parents=True, exist_ok=True)
             (HOME / "data/last-game").write_text(game.key)
             # A session of its own: the game stays open when the launcher closes.
-            self.process = subprocess.Popen([sys.executable, "-B", game.folder / "launcher/start.py"], cwd=game.folder, stdin=subprocess.DEVNULL,
+            hosting = self.online and self.online.mode == "host" and game.key == games.ONLINE
+            link = {"J3SPORTS_LINK": self.online.socket} if hosting else {}
+            self.process = subprocess.Popen([sys.executable, "-B", game.folder / "launcher/start.py"], cwd=game.folder, env={**os.environ, **link}, stdin=subprocess.DEVNULL,
                                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         except OSError as error:
             return self.say(f"Could not start: {error}", bad=True)

@@ -21,6 +21,7 @@ DISPLAY = [
     ("stretch", "Stretch", "Fill an ultrawide or 4:3 screen instead of black bars"),
     ("sync", "Screen sync", "VSync: every frame in order, the evenest. Mailbox: newest frame, no tearing. Off: may tear"),
 ]
+ONLINE = "nhl27"  # the game that can be played with friends
 TOOLS = ("Response and tools", [
     ("anti_lag", "AMD Anti-Lag 2", "Newer input in each frame. Turn it off if frames are uneven"),
     ("quick_triggers", "Quick triggers", "L2 and R2 answer at once. Off: the game's own short delay, if a quick tap gets lost"),
@@ -32,9 +33,9 @@ TOOLS = ("Response and tools", [
 NHL27 = [
     ("Display", [*DISPLAY, ("frame_rate", "Frame rate limit", "In play, menus and scenes. 120 is recommended")]),
     ("AMD upscaling", [
-        ("upscaler", "Upscaler", "FSR 4: AMD's newest, for RDNA 4. FSR 2: the game's own"),
+        ("upscaler", "Upscaler", "FSR 4: AMD's newest, made for Radeon RX 9000. On RX 6000 and 7000 it costs a lot of speed: 46 real pictures a second instead of 58 on an RX 6750 XT. FSR 3: for every card. FSR 2: the game's own, without frame generation"),
         ("frame_gen", "FSR frame generation", "Experimental. One generated picture per game frame: at 120 the game plays at 60. "
-         "Looks smoother, answers a little later", ("upscaler", "FSR 4")),
+         "Looks smoother, answers a little later. Needs FSR 3 or FSR 4", ("upscaler", ("FSR 3", "FSR 4"))),
         ("fsr_quality", "FSR quality", "How much is drawn before FSR. Native AA: all of it, the sharpest"),
         ("render", "Render resolution", "The size FSR quality starts from. Lower is faster"),
     ]),
@@ -47,10 +48,23 @@ NHL27 = [
     ]),
     TOOLS,
 ]
+# In place of the parts with these names on a PC with an NVIDIA card.
+NVIDIA_PARTS = {
+    "AMD upscaling": ("Upscaling", [
+        ("upscaler", "Upscaler", "FSR 2: the game's own, start with it. DLSS: NVIDIA's, for RTX cards, not tried on a real one yet. FSR 3: AMD's, for every card. "
+         "DLSS is missing here? NVIDIA's files are not in the folder nvidia"),
+        ("frame_gen", "Frame generation", "Looks smoother, answers a little later. The game itself never plays under 60. With DLSS: NVIDIA's (RTX 40 and 50), AMD's on older cards",
+         ("upscaler", ("DLSS", "FSR 3"))),
+        ("dlss_times", "DLSS pictures", "2x: one generated picture per game frame. 3x and 4x: RTX 50 cards. For a 240 Hz screen: frame rate Unlimited and 4x", ("frame_gen", True)),
+        ("smooth_motion", "NVIDIA Smooth Motion", "The driver makes pictures by itself, with any upscaler. RTX 40 and 50. Not together with frame generation", ("frame_gen", False)),
+        ("fsr_quality", "Upscaling quality", "How much is drawn before upscaling. Native AA: all of it, the sharpest; with DLSS that is DLAA"),
+        ("render", "Render resolution", "The size upscaling quality starts from. Lower is faster"),
+    ]),
+    TOOLS[0]: (TOOLS[0], [("anti_lag", "NVIDIA Reflex", "Newer input in each frame. Not tried on a real card yet. Turn it off if frames are uneven"), *TOOLS[1][1:]]),
+}
 MLB26 = [
     ("Display", [*DISPLAY, ("frame_rate", "Frame rate", "60 is the console's speed. 120 changes the game's frame time"),
-                 ("draw_1440", "Game draws at 1440p", "Instead of 4K: sharper on a 1440p screen and much less work for the card"),
-         ('hdr_white', 'HDR brightness', 'Only with HDR: higher is brighter. 200 is the start value', ('hdr', True))]),
+                 ("draw_1440", "Game draws at 1440p", "Instead of 4K: sharper on a 1440p screen and much less work for the card")]),
     ("Maximum graphics", [
         ('max_graphics', 'Maximum graphics', "Everything as fine as it goes: 4K shrunk to your screen, 4K skin and shadows, finest players, full hair and clothes. The game runs at the console's 60 fps. It takes the place of the single graphics switches"),
         ('max_size', 'Maximum graphics: picture size', '4K is the finest and the heaviest. 3200x1800 is close to it and faster. 1440p fits your screen exactly and leaves the most room for frame generation', ('max_graphics', True)),
@@ -128,7 +142,7 @@ UFC6 = [
 
 def nhl_summary(s):
     size = "" if s["render"] == s["resolution"] else f" from {s['render']}"
-    return [f"{s['upscaler']} {s['fsr_quality']}{size}", *(["Frame generation"] if s["frame_gen"] and s["upscaler"] == "FSR 4" else [])]
+    return [f"{s['upscaler']} {s['fsr_quality']}{size}", *(["Frame generation"] if s["frame_gen"] and s["upscaler"] in ("FSR 3", "FSR 4", "DLSS") else [])]
 
 
 def mlb_summary(s):
@@ -140,7 +154,7 @@ class Game:
     def __init__(self, key, short, folder, data, emulator, pages, summary, hidden=(), reset=True):
         self.key, self.short, self.folder, self.emulator = key, short, Path(folder), Path(folder) / emulator
         self.run, self.log, self.file = self.folder / data / "run", self.folder / data / "logs/game.log", self.folder / "settings.json"
-        self.pages, self.summary_of, self.hidden, self.reset = pages, summary, {*hidden, "game", "keys", "trophies", "skip_intro", "language"}, reset
+        self.pages, self.summary_of, self.hidden, self.reset = pages, summary, {*hidden, "game", "keys", "trophies", "skip_intro", "language", "splinter", "rig_strength", "rig_feel"}, reset
         spec = importlib.util.spec_from_file_location(f"launch_{key}", self.folder / "launcher/launch.py")
         self.launch = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.launch)
@@ -158,8 +172,9 @@ class Game:
     def sections(self):
         """The graphics page: the described settings this build has, then those without a description yet."""
         have = {k for k in self.launch.DEFAULTS if k not in self.hidden}
-        result = [(title, [(*row, None)[:4] for row in rows if row[0] in have]) for title, rows in self.pages]
-        known = {row[0] for _, rows in self.pages for row in rows}
+        pages = [NVIDIA_PARTS.get(part[0], part) for part in self.pages] if "smooth_motion" in have else self.pages
+        result = [(title, [(*row, None)[:4] for row in rows if row[0] in have]) for title, rows in pages]
+        known = {row[0] for _, rows in pages for row in rows}
         new = [k for k in self.launch.DEFAULTS if k in have - known and (k in self.launch.CHOICES or isinstance(self.launch.DEFAULTS[k], bool))]
         result.append(("New trials", [(k, k.replace("_", " ").capitalize(), "New in this build, no description yet", None) for k in new]))
         return [(title, rows) for title, rows in result if rows]

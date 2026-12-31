@@ -35,6 +35,19 @@ def keep_last_log():
         pass  # a full disk must not stop the game
 
 
+def game_first(args):
+    """The start command with first claim on the processor against other programs; ends with the game, needs no password."""
+    if not shutil.which("systemd-run"):
+        return args
+    scope = ["systemd-run", "--user", "--scope", "--quiet", "--collect", "-p", "CPUWeight=10000", "--"]
+    try:
+        works = subprocess.run([*scope, "true"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL, timeout=5).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        works = False
+    return [*scope, *args] if works else args
+
+
 def main():
     settings = launch.load_settings(HOME / "settings.json")
     args, env = prepare(settings, os.environ)
@@ -74,7 +87,7 @@ def main():
             with (DATA / "logs/game.log").open("wb") as log:
                 log.write(f"LAUNCHER: start {number + 1} of at most {len(steps)}, left out: {change or 'nothing'}, quick start file: {quick}\n".encode())
                 log.flush()
-                code = subprocess.call(args, cwd=DATA / "run", env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+                code = subprocess.call(game_first(args) if now.get("game_first", True) else args, cwd=DATA / "run", env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
             crashed = code in (65, -6, -11) and time.monotonic() - began < 240
             shutil.copyfile(DATA / "logs/game.log", DATA / f"logs/game-start{number + 1}.log")
             if not crashed:

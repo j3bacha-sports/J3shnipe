@@ -9,3 +9,8 @@ __pycache__/
 /games/*/settings.new
 # The neural network's files are not ours to pass on
 /games/*/neural/
+# Neither are NVIDIA's
+/nvidia/
+
+# Logs, PC details and notes, never uploaded
+/friends-private/

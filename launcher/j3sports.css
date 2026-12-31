@@ -44,3 +44,5 @@ entry, dropdown > button { background: rgba(0, 0, 0, .35); color: #eef2f8; borde
 .key { min-width: 110px; }
 textview, textview text { background: transparent; color: #c3cddb; font-family: monospace; font-size: 12px; }
 switch:checked slider { background: #000; }
+.rig entry, .rig button, .rig label { font-size: 14px; }
+.rig button, .rig entry { min-height: 30px; padding-top: 3px; padding-bottom: 3px; }

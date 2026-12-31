@@ -13,7 +13,7 @@ FRAME_RATES = {"60": "", "120": "120"}
 # FSR 4, frame generation and the game's own settings (ufc-settings.txt) belong to the build.
 RECOMMENDED = _shared.RECOMMENDED = {"resolution": "1440p", "fullscreen": True, "hdr": False, "stretch": False, "sync": "VSync",
                                      "frame_rate": "60", "anti_lag": False, "overlay": True,
-                                     "fixed_size": True, "ray_lighting": True, "all_hair": True, "short_intro": True}
+                                     "fixed_size": True, "ray_lighting": True, "all_hair": True, "short_intro": True, "game_first": True}
 DEFAULTS = _shared.DEFAULTS = {"game": "", **RECOMMENDED, "trophies": False, "skip_intro": False, "language": "English (US)", "keys": {}}
 CHOICES = _shared.CHOICES = {"resolution": _shared.RESOLUTIONS, "frame_rate": FRAME_RATES, "sync": _shared.SYNC, "language": _shared.LANGUAGES}
 
@@ -33,11 +33,24 @@ def game_patch(settings, home):
     wanted = {"real_speed"} | ({"fixed_1440p"} if settings["fixed_size"] else set()) | (set() if settings["ray_lighting"] else {"no_ray_lighting"})
     wanted |= (set() if settings["all_hair"] else {"fighter_hair"}) | ({"short_movie", "short_legal"} if settings["short_intro"] else set())
     patch = json.loads((Path(home) / "patches/options.json").read_text())
+    wanted |= {"fast_controller"}  # read 333 times a second instead of 120
     patch["mods"] = [mod for mod in patch["mods"] if mod["id"] in wanted]
     path = Path(home) / "data/j3shnipe/run/game-patch.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(patch, indent=1))
     return path
+
+
+def adapt(build_env):
+    """cfgGlobal.json has the values of a PC with 32 GB, a 16 GB card and a Radeon RX 9000. Smaller PCs and other cards get careful ones."""
+    if _shared.memory_gb() < 24:
+        build_env.update(KYTY_UPLOAD_RING_MB="512", KYTY_GUEST_HUGE_VIEWS="0", KYTY_GUEST_HUGE_PAGES="0")
+    if _shared.card_memory_gb() < 15:
+        build_env.update(KYTY_GC_TRIGGER_MB="7500", KYTY_GC_SMALL_CARD="2", KYTY_GC_CRITICAL_MARGIN_MB="640")
+    if not _shared.RX_9000:  # version 4 takes RX 6000 and 7000 clearly more time
+        build_env["KYTY_FSR4_VERSION"] = "3.1"
+        if build_env.get("KYTY_FSR_FG_VERSION"):
+            build_env["KYTY_FSR_FG_VERSION"] = "3.1"
 
 
 def plan(settings, home, environment=None):
@@ -48,6 +61,7 @@ def plan(settings, home, environment=None):
     build_env["KYTY_PRESENT_STRETCH"] = "1" if settings["stretch"] else ""
     build_env["KYTY_ANTI_LAG"] = "1" if settings["anti_lag"] else ""
     build_env["KYTY_PLAY_VBLANK_HZ"] = FRAME_RATES[settings["frame_rate"]]
+    adapt(build_env)
     for name, value in build_env.items():
         if value == "":
             env.pop(name, None)

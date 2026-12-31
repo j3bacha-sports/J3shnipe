@@ -138,6 +138,19 @@
         }
       ],
       "id": "fighter_hair"
+    },
+    {
+      "id": "fast_controller",
+      "name": "Controller read 333 times a second instead of 120",
+      "note": "own find 2026-12-31: the argument of the controller timer",
+      "enabled": true,
+      "memory": [
+        {
+          "offset": "0x5a4ed1f",
+          "off": "be78000000",
+          "on": "be4d010000"
+        }
+      ]
     }
   ]
 }

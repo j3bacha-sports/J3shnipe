@@ -8,6 +8,7 @@
     "trophy_enabled": true,
     "extra_args": "",
     "env": {
+      "KYTY_GUEST_HUGE_PAGES": "0",
       "KYTY_AGED_WRITEBACK": "1",
       "KYTY_ALIAS_DISCARD": "1",
       "KYTY_ASYNC_COMPUTE_PIPELINES": "1",
@@ -69,8 +70,8 @@
       "KYTY_FSR4_DIRECT": "1",
       "KYTY_FSR4_SHARPNESS": "1",
       "KYTY_FSR_FG_VERSION": "4.0",
-      "KYTY_GC_TRIGGER_MB": "8500",
-      "KYTY_GUEST_HUGE_VIEWS": "1",
+      "KYTY_GC_TRIGGER_MB": "7500",
+      "KYTY_GUEST_HUGE_VIEWS": "0",
       "KYTY_HDR_GAME_NITS": "800,400",
       "KYTY_HDR_NITS": "800",
       "KYTY_HITCH_PLAY_MS": "16",
@@ -141,7 +142,7 @@
       "KYTY_UINT_POINT_SAMPLING": "0",
       "KYTY_UNMAP_COPY_RANGE": "1",
       "KYTY_UNMAP_DISCARD": "1",
-      "KYTY_UPLOAD_RING_MB": "2048",
+      "KYTY_UPLOAD_RING_MB": "512",
       "KYTY_UPLOAD_TRACE": "1",
       "KYTY_WORKGROUP_BUFFER_SYNC": "1",
       "KYTY_WRITE_COVER_SKIP": "1",
@@ -155,7 +156,10 @@
       "KYTY_RESOLVE_BALANCE": "1",
       "KYTY_SHADER_MESSAGE": "1",
       "KYTY_PIPELINE_AHEAD": "2",
-      "KYTY_SEAMLESS_CUBES": "1"
+      "KYTY_SEAMLESS_CUBES": "1",
+      "KYTY_GC_SMALL_CARD": "2",
+      "KYTY_GC_CRITICAL_MARGIN_MB": "640",
+      "KYTY_UPLOAD_WHY": "1"
     }
   }
 }
