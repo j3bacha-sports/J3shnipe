@@ -144,7 +144,7 @@
       "KYTY_UNMAP_COPY_RANGE": "1",
       "KYTY_UNMAP_DISCARD": "1",
       "KYTY_UPLOAD_RING_MB": "512",
-      "KYTY_UPLOAD_TRACE": "1",
+      "KYTY_UPLOAD_TRACE": "0",
       "KYTY_WORKGROUP_BUFFER_SYNC": "1",
       "KYTY_WRITE_COVER_SKIP": "1",
       "SDL_JOYSTICK_GAMEINPUT": "0",
@@ -160,7 +160,7 @@
       "KYTY_SEAMLESS_CUBES": "1",
       "KYTY_GC_SMALL_CARD": "2",
       "KYTY_GC_CRITICAL_MARGIN_MB": "640",
-      "KYTY_UPLOAD_WHY": "1"
+      "KYTY_UPLOAD_WHY": "0"
     }
   }
 }
