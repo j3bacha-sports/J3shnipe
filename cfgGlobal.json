@@ -89,6 +89,7 @@
       "KYTY_MIP_BIAS": "-0.5",
       "KYTY_NATIVE_FP16": "1",
       "KYTY_NATIVE_INDIRECT": "1",
+      "KYTY_NHL_HAIR_CARDS": "1",
       "KYTY_NHL_NO_SIGNIN": "7",
       "KYTY_HW_FLUSH": "1",
       "KYTY_NATIVE_HALF": "1",

@@ -43,6 +43,7 @@ def prepare(settings, environment):
     held = env["KYTY_NHL_SET"]
     if settings["strand_hair"]:
         held = held.replace("WorldRender.HairStrandsEnabled=0", "WorldRender.HairStrandsEnabled=1")
+        env.pop("KYTY_NHL_HAIR_CARDS", None)  # that picks the plain hair made for helmets, for strand hair that is not drawn
     env["KYTY_NHL_SET"] = ",".join([held, *detail])
     if env.get("KYTY_FSR_FG") == "1":  # not with FSR 2, which has no frame generation
         if int(env.get("KYTY_NV_FG", 2)) * int(env.get("KYTY_PLAY_VBLANK_HZ", 60)) in (120, 144):
@@ -54,6 +55,8 @@ def prepare(settings, environment):
             env["KYTY_MENU_VBLANK_HZ"] = env["KYTY_PLAY_VBLANK_HZ"]
         if settings["late_start"] and "KYTY_REFLEX" not in env:
             env["KYTY_START_HOLD"] = "3"  # finished pictures keep at least 3 ms of time to spare; the rest becomes shorter delay
+    if launch.RX_9000:  # played on these only
+        env["KYTY_SHARED_WRITE_DIRECT"] = "1"  # fewer waits at camera cuts
     if "KYTY_REFLEX" in env:  # keeps the line of pictures short itself; these number the pictures too and would shut it out
         for name in ("KYTY_PRESENT_STATS", "KYTY_QUEUE_LIMIT", "KYTY_DRAIN_QUEUE", "KYTY_SCREEN_CLOCK"):
             env.pop(name, None)
