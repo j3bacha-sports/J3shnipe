@@ -38,7 +38,7 @@ RESERVED_KEYS = {"Escape", "F1", "F2", "F7", "F8", "F11"}  # the emulator's own
 
 # The recommended graphics; the launcher's reset button goes back to them.
 RECOMMENDED = {'resolution': '1440p', 'fullscreen': True, 'hdr': True, 'hdr_white': '200', 'stretch': False, 'sync': 'Off', 'frame_rate': '120',
-               'anti_lag': True, 'overlay': False, 'draw_1440': True, 'quick_start': True, 'skip_network': False, 'smooth_play': True, 'no_wait': True,
+               'anti_lag': True, 'overlay': False, 'draw_1440': True, 'quick_start': False, 'skip_network': False, 'smooth_play': True, 'no_wait': True,
                'lighter': True, 'build_ahead': True, 'fast_clothes': True, 'smooth_cuts': True, 'fsr4': True, 'sharp_players': True, 'smooth_edges': True,
                'game_tables': True, 'no_photo_wait': True, 'real_buffers': True, 'sharpness': '25', 'thick_grass': False, 'card_draws': True,
                'full_shading': True, 'sharp_reflections': False, 'better_shading': True, 'sweat': True, 'soft_shadows': True, 'finer_players': True,

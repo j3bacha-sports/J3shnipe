@@ -85,7 +85,7 @@ def main():
         code = 1
         for number, change in enumerate(steps):
             now = {**settings, **change}
-            quick = launch.set_quick_start(now["game"], now["quick_start"])
+            quick = launch.set_quick_start(now["game"], False)  # always the menus (user); True went straight into a match
             args, env = prepare(now, os.environ)
             began = time.monotonic()
             keep_last_log()
