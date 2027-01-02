@@ -23,13 +23,13 @@ def prepare(settings, environment):
 
 
 def keep_last_log():
-    """The log of the start before stays in logs/earlier (the ten newest)."""
+    """The log of the start before stays in logs/earlier (the 200 newest)."""
     try:
         last, folder = DATA / "logs/game.log", DATA / "logs/earlier"
         if last.is_file():
             folder.mkdir(exist_ok=True)
             shutil.copy2(last, folder / time.strftime("game-%Y%m%d-%H%M%S.log", time.localtime(last.stat().st_mtime)))
-            for old in sorted(folder.glob("game-*.log"))[:-10]:
+            for old in sorted(folder.glob("game-*.log"))[:-200]:
                 old.unlink()
     except OSError:
         pass  # a full disk must not stop the game
@@ -68,6 +68,11 @@ def main():
     try:  # keeps the graphics card's clocks up while the game runs
         helper = subprocess.Popen([HOME / "tools/keepawake", HOME / "tools/keepawake.spv"], stdin=subprocess.DEVNULL,
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
+    try:  # F5 takes a screenshot; ends by itself with this program
+        subprocess.Popen([sys.executable, "-B", HOME.parent.parent / "launcher/shots.py", "mlb", DATA / "logs/game.log", args[0], HOME.parent.parent / "data/screenshots"],
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except OSError:
         pass
     # A trial that stops the game at once is left out and the game starts again by itself:

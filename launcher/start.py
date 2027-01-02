@@ -216,12 +216,17 @@ def main():
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except OSError:
         pass
+    try:  # F5 takes a screenshot; ends by itself with this program
+        subprocess.Popen([sys.executable, "-B", HOME / "launcher/shots.py", "hockey", DATA / "logs/game.log", args[0], HOME / "data/screenshots"],
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
     rig = motion(settings, env)
     log_path = DATA / "logs/game.log"
-    if log_path.exists():  # the last ten games stay readable
+    if log_path.exists():  # the last 200 games stay readable
         ended = time.strftime("%m%d-%H%M%S", time.localtime(log_path.stat().st_mtime))
         log_path.rename(log_path.with_name(f"game-{ended}.log"))
-        for old in sorted((DATA / "logs").glob("game-*.log"), key=lambda p: p.stat().st_mtime)[:-10]:
+        for old in sorted((DATA / "logs").glob("game-*.log"), key=lambda p: p.stat().st_mtime)[:-200]:
             old.unlink()
     try:
         with log_path.open("wb") as log:

@@ -40,11 +40,16 @@ def main():
     for folder in ("run", "logs"):
         (DATA / folder).mkdir(parents=True, exist_ok=True)
     log_path = DATA / "logs/game.log"
-    if log_path.exists():  # the last ten games stay readable
+    if log_path.exists():  # the last 200 games stay readable
         ended = time.strftime("%m%d-%H%M%S", time.localtime(log_path.stat().st_mtime))
         log_path.rename(log_path.with_name(f"game-{ended}.log"))
-        for old in sorted((DATA / "logs").glob("game-*.log"), key=lambda p: p.stat().st_mtime)[:-10]:
+        for old in sorted((DATA / "logs").glob("game-*.log"), key=lambda p: p.stat().st_mtime)[:-200]:
             old.unlink()
+    try:  # F5 takes a screenshot; ends by itself with this program
+        subprocess.Popen([sys.executable, "-B", HOME.parent.parent / "launcher/shots.py", "ufc", DATA / "logs/game.log", args[0], HOME.parent.parent / "data/screenshots"],
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
     with log_path.open("wb") as log:
         return subprocess.call(game_first(args) if settings.get("game_first", True) else args, cwd=DATA / "run", env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
 
