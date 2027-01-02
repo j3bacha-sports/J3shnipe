@@ -57,7 +57,7 @@ if _shared.NVIDIA:
     NOT_ON_THIS_CARD.add("anti_lag")  # AMD's
 # The game's own picture size, in its settings block (eboot 0x31bef9c: width at +0x30, height at +0x34).
 DRAW_1440 = "31befcc=2560,31befd0=1440"
-DEFAULTS = {"game": "", **RECOMMENDED, "trophies": False, "skip_intro": False, "language": "English (US)", "keys": {}}
+DEFAULTS = {"game": "", **RECOMMENDED, "trophies": False, "skip_intro": True, "language": "English (US)", "keys": {}}
 # The size the game draws at with Maximum graphics; the picture is then fitted to the screen.
 MAX_SIZES = {"4K": ("fullshading4k", "finershading4k"), "3200x1800": ("fullshading1800", "finershading1800", "size1800"),
              "1440p": ("fullshading", "finershading", "size1440", "skin1440")}
