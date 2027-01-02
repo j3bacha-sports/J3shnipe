@@ -214,7 +214,7 @@ def all_games():
         ("nhl27", dict(short="NHL 27", data="data/j3shnipe", emulator="j3shnipe_emu", pages=NHL27, summary=nhl_summary), HOME),
         # reset=False: that build's own "recommended" is still its careful first set, not the one that is played.
         ("mlb26", dict(short="MLB 26", data="data/kytyps5", emulator="kyty_emulator", pages=MLB26, summary=mlb_summary,
-                       hidden=("skip_network",), reset=False), HOME / "games/mlb26"),
+                       hidden=("skip_network", "quick_start"), reset=False), HOME / "games/mlb26"),
         ("ufc6", dict(short="UFC 6", data="data/j3shnipe", emulator="j3shnipe_emu", pages=UFC6, summary=lambda s: []), HOME / "games/ufc6"),
     ]
     games, problems = [], []
