@@ -127,7 +127,6 @@ MLB26 = [
         ('input_hold', 'Quicker controls', 'When the card has room to spare, the game reads the controller a little later, so finished pictures do not wait with old button presses in them. The picture stays the same'),
         ('input_card', 'Quicker controls in heavy scenes', 'When the card is behind, the game reads the controller just before the card is free, so pictures do not wait in line with old button presses in them. The picture stays the same'),
     ]),
-    ("Start", [("quick_start", "Quick start", "Straight into a match, without videos and menus")]),
     TOOLS,
 ]
 
@@ -147,7 +146,7 @@ def nhl_summary(s):
 
 
 def mlb_summary(s):
-    names = (("fsr4", "FSR 4"), ("ray_shadows", "Ray traced shadows"), ("quick_start", "Quick start"))
+    names = (("fsr4", "FSR 4"), ("ray_shadows", "Ray traced shadows"))
     return [text for name, text in names if s.get(name) and (name != "ray_shadows" or s.get("sharp_players"))]
 
 
